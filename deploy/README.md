@@ -22,12 +22,12 @@ El frontend conserva la librería `supabase-js` solo como cliente: todo va al mi
   `docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d mlm < parche.sql`. Lo nuevo nace sin permisos: cada parche debe traer sus `grant`. Si recrea vistas o funciones, repasar `db/sql/95_accesos.sql`.
 - `deploy/.env` guarda las claves. No va al repo; respaldarlo aparte. Las claves de la base se fijan al crearla: cambiarlas en `.env` no basta.
 
-## Publicar en mlm.cilm.do
+## Publicación en mlm.cilm.do
 
-1. En Cloudflare Zero Trust → Networks → Tunnels: crear el túnel `mlm` y copiar su token.
-2. En el servidor, agregar `TUNNEL_TOKEN=...` a `~/mlm/deploy/.env` y ejecutar `docker compose --profile tunel up -d`.
-3. Comprobar que el túnel aparece conectado y solo entonces agregarle el hostname `mlm.cilm.do` → `http://web:80`.
-   Antes hay que quitar el registro DNS actual, que apunta a Hostinger; anotar su valor permite volver atrás.
+Túnel de Cloudflare propio (`mlm`), separado de los demás del servidor. Su configuración y su credencial están en `~/mlm-tunel`, fuera del repo;
+`COMPOSE_PROFILES=tunel` en `.env` hace que arranque con el resto. En el servidor, MLM escucha en 127.0.0.1:8095.
+
+Para volver a la versión anterior: en el DNS de Cloudflare, cambiar el CNAME `mlm` por el registro que había, guardado en `~/mlm-tunel/dns-anterior.json`.
 
 ## Diferencias de seguridad con la versión en Supabase
 

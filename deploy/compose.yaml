@@ -48,6 +48,7 @@ services:
     profiles: [ tunel ]
     restart: unless-stopped
     depends_on: [ web ]
-    command: tunnel --no-autoupdate run
-    environment: { TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}" }
+    user: "${TUNEL_UID:-1001}"
+    command: tunnel --no-autoupdate --config /tunel/config.yml run
+    volumes: [ "${TUNEL_DIR:-../../mlm-tunel}:/tunel:ro" ]
 volumes: { datos: {}, archivos: {} }

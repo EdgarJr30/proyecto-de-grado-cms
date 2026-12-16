@@ -1,8 +1,8 @@
 #!/bin/sh
 # Instala o actualiza MLM en el servidor, por SSH, desde esta copia del repo.
-# Uso: deploy/instalar.sh [host-ssh] [puerto-local]      por defecto: appserver 8090
+# Uso: deploy/instalar.sh [host-ssh] [puerto-local]      por defecto: appserver 8095
 # Solo toca la carpeta ~/mlm y el proyecto Docker "mlm". Las claves se crean en el servidor y no salen de ahí.
-set -eu; cd "$(dirname "$0")/.."; H=${1:-appserver}; P=${2:-8090}
+set -eu; cd "$(dirname "$0")/.."; H=${1:-appserver}; P=${2:-8095}
 ssh -o BatchMode=yes "$H" "set -eu
   command -v docker >/dev/null || { echo 'El servidor no tiene Docker'; exit 1; }
   docker compose version >/dev/null; command -v rsync >/dev/null || { echo 'Falta rsync en el servidor'; exit 1; }
