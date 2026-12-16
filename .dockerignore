@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig*.json
+!public
+!src
+!sql/modules
+!deploy/db
+!deploy/api
+!deploy/web
+**/node_modules

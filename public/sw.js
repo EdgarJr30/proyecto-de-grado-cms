@@ -20,7 +20,7 @@ const PRECACHE_URLS = [
 function shouldBypass(request, url) {
   if (request.method !== 'GET') return true;
   if (url.origin !== self.location.origin) return true;
-  return url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/');
+  return /^\/(api|auth|rest|storage|realtime)\//.test(url.pathname);
 }
 
 function parsePushPayload(event) {

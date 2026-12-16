@@ -1,0 +1,53 @@
+# MLM completo. Todo queda en su propia red; solo "web" abre un puerto (MLM_BIND).
+name: mlm
+services:
+  db:
+    build: { context: .., dockerfile: deploy/db/Dockerfile }
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mlm
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?ejecuta ./preparar-env.sh}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?}
+      REST_DB_PASSWORD: ${REST_DB_PASSWORD:?}
+    volumes: [ "datos:/var/lib/postgresql/data" ]
+    healthcheck: { test: ["CMD-SHELL", "psql -h 127.0.0.1 -U postgres -d mlm -tAc \"select 'public.involved_in_ticket(bigint)'::regprocedure\""], interval: 5s, timeout: 3s, retries: 60 }
+  rest:
+    image: postgrest/postgrest:v12.2.12
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${REST_DB_PASSWORD}@db:5432/mlm
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET:?}
+      PGRST_DB_MAX_ROWS: 10000
+      PGRST_OPENAPI_MODE: disabled
+  api:
+    build: { context: .., dockerfile: deploy/api/Dockerfile }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://mlm_api:${API_DB_PASSWORD}@db:5432/mlm
+      JWT_SECRET: ${JWT_SECRET}
+      ARCHIVOS_DIR: /archivos
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-https://mlm.cilm.do}
+    volumes: [ "archivos:/archivos" ]
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web/Dockerfile
+      args: { ANON_KEY: "${ANON_KEY:?}", VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY:-}" }
+    restart: unless-stopped
+    depends_on: [ rest, api ]
+    ports: [ "${MLM_BIND:-127.0.0.1:8090}:80" ]
+  # Túnel propio, separado del de las otras apps del servidor. Se enciende con: docker compose --profile tunel up -d
+  tunel:
+    image: cloudflare/cloudflared:latest
+    profiles: [ tunel ]
+    restart: unless-stopped
+    depends_on: [ web ]
+    command: tunnel --no-autoupdate run
+    environment: { TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}" }
+volumes: { datos: {}, archivos: {} }

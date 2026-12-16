@@ -1,9 +1,4 @@
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase URL or anon key');
-}
+import { supabase, supabaseAnonKey, supabaseUrl } from './supabaseClient';
 
 /**
  * Wrapper mínimo para crear usuarios en Auth sin instanciar otro GoTrueClient.
@@ -56,11 +51,15 @@ async function signUpNoPersist(params: SignUpParams): Promise<SignUpResult> {
   };
 
   try {
+    // El servidor propio solo permite crear usuarios a quien tiene users:create.
+    const { data: sessionData } = await supabase.auth.getSession();
+    const token = sessionData.session?.access_token ?? supabaseAnonKey;
+
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         apikey: supabaseAnonKey,
-        Authorization: `Bearer ${supabaseAnonKey}`,
+        Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(body),
