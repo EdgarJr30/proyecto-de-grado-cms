@@ -17,7 +17,7 @@ El frontend conserva la librería `supabase-js` solo como cliente: todo va al mi
 - Primer administrador, en el servidor: `cd ~/mlm/deploy && ./crear-admin.sh correo nombre apellido` (pide la clave). También sirve para recuperarla.
 - Respaldo: `./respaldar.sh` (base y archivos; conserva 14 días). Conviene un cron diario y copiarlo fuera del servidor.
 - Restaurar: `./restaurar.sh mlm-FECHA.dump [archivos-FECHA.tgz]` (pide confirmación y respalda antes).
-- Activos: `python3 -I activos/preparar.py Archive.zip activos.csv`, revisar los avisos y luego `activos/cargar.sh activos.csv`.
+- Activos: en la Mac, `python3 -I activos/preparar.py Archive.zip activos.csv`; revisar los avisos, copiar `activos.csv` y `activos-fotos/` al servidor y ejecutar `activos/cargar.sh activos.csv`.
 - Cambios de esquema: los SQL solo corren con la base vacía. Los parches posteriores se aplican a mano:
   `docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d mlm < parche.sql`. Lo nuevo nace sin permisos: cada parche debe traer sus `grant`. Si recrea vistas o funciones, repasar `db/sql/95_accesos.sql`.
 - `deploy/.env` guarda las claves. No va al repo; respaldarlo aparte. Las claves de la base se fijan al crearla: cambiarlas en `.env` no basta.

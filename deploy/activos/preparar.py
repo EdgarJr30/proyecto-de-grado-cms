@@ -1,30 +1,35 @@
 #!/usr/bin/env python3
 """Lee Archive.zip (o una carpeta, .xlsx o .csv) y genera un CSV listo para cargar.sh.
 Uso: python3 -I preparar.py ORIGEN SALIDA.csv     Solo lee el origen; no toca la base.
+Las fotos que cita la hoja quedan, reducidas, en la carpeta SALIDA-fotos (usa sips, de macOS).
+En los formularios de Microsoft Forms el código sale del ID de la respuesta: ADM-0003 es la respuesta 3.
 """
-import csv, io, re, sys, unicodedata, zipfile
+import csv, io, re, subprocess, sys, unicodedata, zipfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.parse import unquote
 from xml.etree import ElementTree as ET
 
 # campo de MLM -> encabezados aceptados (sin acentos ni signos, en minúsculas)
 CAMPOS = {
     'code': 'codigo|code|cod|no activo|numero de activo|num activo|codigo activo|codigo de activo|codigo del activo|id activo|activo fijo no|no',
-    'name': 'nombre|name|activo|descripcion del activo|nombre del activo|articulo|equipo|bien|descripcion',
-    'description': 'descripcion|description|detalle|detalles|observacion|observaciones|comentario|comentarios|nota|notas',
+    'name': 'nombre del activo|descripcion del activo|activo|articulo|equipo|bien|nombre|name|descripcion',
+    'description': 'descripcion|description|detalle|detalles|observacion|observaciones|caracteristica|caracteristicas|comentario|comentarios|nota|notas',
     'category': 'categoria|category|clase|grupo|familia|tipo de activo|clasificacion|rubro',
     'asset_type': 'tipo|subtipo|tipo equipo|tipo de equipo',
-    'area': 'ubicacion|area|departamento|oficina|localizacion|location|piso|nivel',
+    'area': 'ubicacion del activo|ubicacion|area|departamento|oficina|localizacion|location|piso|nivel',
     'manufacturer': 'marca|fabricante|manufacturer|brand',
     'model': 'modelo|model',
     'serial_number': 'serie|serial|numero de serie|no serie|no de serie|num serie|serial number|no serial',
     'asset_tag': 'etiqueta|placa|tag|asset tag|codigo de barra|codigo de barras|chapa',
     'purchase_date': 'fecha de compra|fecha compra|fecha adquisicion|fecha de adquisicion|fecha|purchase date',
     'install_date': 'fecha de instalacion|fecha instalacion|install date',
-    'warranty_end_date': 'garantia|fin de garantia|vencimiento garantia|garantia hasta',
+    'warranty_end_date': 'fecha de garantia|garantia|fin de garantia|vencimiento garantia|garantia hasta',
     'purchase_cost': 'costo|costo de compra|costo adquisicion|costo de adquisicion|valor|valor de compra|valor adquisicion|valor de adquisicion|precio|monto|cost',
     'salvage_value': 'valor residual|valor de rescate|valor salvamento|valor de salvamento',
     'status': 'estado|estatus|status|condicion',
+    'image': 'imagen del activo|imagen|foto|fotos|image',
+    'form_id': 'id',
 }
 ALIAS = {c: v.split('|') for c, v in CAMPOS.items()}
 NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
@@ -65,6 +70,9 @@ def leer_csv(datos):
     sep = max(';,\t', key=t[:4000].count)
     yield 'csv', [[c.strip() for c in f] for f in csv.reader(io.StringIO(t), delimiter=sep)]
 
+FOTOS = {}
+norma = lambda n: unicodedata.normalize('NFC', unquote(n)).replace('\\', '/').split('/')[-1].split('?')[0]
+
 def tablas(nombre, datos, nivel=0):
     ext = Path(nombre).suffix.lower()
     if ext in ('.xlsx', '.xlsm'):
@@ -77,6 +85,7 @@ def tablas(nombre, datos, nivel=0):
         for i in z.infolist():
             if not i.is_dir() and '__MACOSX' not in i.filename and not Path(i.filename).name.startswith(('.', '~$')):
                 yield from tablas(i.filename, z.read(i), nivel + 1)
+    elif ext in ('.jpg', '.jpeg', '.png', '.webp', '.heic'): FOTOS[norma(nombre)] = datos
     else: print(f'  sin leer: {nombre} ({len(datos):,} bytes)')
 
 def mapear(fila):
@@ -130,11 +139,29 @@ def main(origen, salida):
                 r['status'] = estado(r.get('status', ''))
                 if r.get('area'): r['description'] = '. '.join(x for x in (r.get('description'), f"Área: {r['area']}") if x)
                 r['code'] = (r.get('code') or '').removesuffix('.0') if hasattr(str, 'removesuffix') else re.sub(r'\.0$', '', r.get('code') or '')
+                if not r['code'] and r.get('form_id', '').isdigit(): r['code'] = f"ADM-{int(r['form_id']):04d}"
                 if not r['code']: r['code'] = f'ADM-{len(filas) + 1:04d}'; avisos.append(f"{nombre} fila {n}: sin código, se asigna {r['code']}")
                 if r['code'] in vistos: avisos.append(f"{nombre} fila {n}: código {r['code']} repetido (ya en {vistos[r['code']]}), se omite"); continue
                 vistos[r['code']] = f'{nombre} fila {n}'; r['category'] = r.get('category') or 'Sin categoría'; filas.append(r)
     cols = ['code', 'name', 'description', 'category', 'asset_type', 'manufacturer', 'model', 'serial_number', 'asset_tag',
             'purchase_date', 'install_date', 'warranty_end_date', 'purchase_cost', 'salvage_value', 'status']
+    carpeta, usadas = Path(str(salida).removesuffix('.csv') + '-fotos') if hasattr(str, 'removesuffix') else Path(re.sub(r'\.csv$', '', str(salida)) + '-fotos'), set()
+    for r in filas:
+        n = norma(r.pop('image', '') or ''); r['image_file'] = ''
+        if not n: continue
+        if n not in FOTOS: avisos.append(f"{r['code']}: no aparece la foto {n!r}"); continue
+        carpeta.mkdir(exist_ok=True); destino = carpeta / (re.sub(r'[^A-Za-z0-9-]', '-', r['code']) + '.jpg'); original = destino.with_suffix('.orig')
+        original.write_bytes(FOTOS[n])
+        subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '75', '-Z', '1600', str(original), '--out', str(destino)], check=True, stdout=subprocess.DEVNULL)
+        original.unlink(); r['image_file'] = destino.name; usadas.add(n)
+    for n in sorted(set(FOTOS) - usadas): avisos.append(f'foto sin activo: {n}')
+    series = {}
+    for r in filas:
+        if r.get('serial_number'): series.setdefault(r['serial_number'], []).append(r['code'])
+        modelo = llano(re.split(r'[ ,/]', r.get('model') or '')[0]).replace(' ', '')
+        if len(modelo) > 4 and modelo in llano(r.get('serial_number')).replace(' ', ''): avisos.append(f"{r['code']}: la serie {r['serial_number']!r} parece ser el modelo")
+    avisos += [f"serie {s!r} repetida en {', '.join(c)}" for s, c in series.items() if len(c) > 1]
+    cols.append('image_file')
     with open(salida, 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, cols, extrasaction='ignore', lineterminator='\n'); w.writeheader(); w.writerows(filas)
     print(f'\n{len(filas)} activos → {salida}\n{len(avisos)} avisos'); print('\n'.join('  ' + a for a in avisos[:60]))
