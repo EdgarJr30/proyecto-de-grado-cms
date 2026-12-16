@@ -35,7 +35,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
     path: '/inventario',
     title: 'Inventario',
     description:
-      'Acceso rápido a maestros, stock, documentos, movimientos y reorden.',
+      'Activos, repuestos, existencias y movimientos.',
     breadcrumbs: [
       { label: 'Inicio', to: '/inicio' },
       { label: 'Inventario' },
@@ -45,7 +45,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
     path: '/inventory/parts',
     title: 'Repuestos',
     description:
-      'Catálogo de repuestos con UdM, categoría, criticidad y banderas operativas.',
+      'Catálogo de repuestos con unidad, categoría y criticidad.',
     breadcrumbs: [
       { label: 'Inventario', to: '/inventario' },
       { label: 'Repuestos' },
@@ -91,7 +91,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
   {
     path: '/inventory/part_vendors',
     title: 'Repuesto-Proveedor',
-    description: 'Lead time, MOQ, precio, moneda y proveedor preferido.',
+    description: 'Tiempo de entrega, pedido mínimo, precio, moneda y proveedor preferido.',
     breadcrumbs: [
       { label: 'Inventario', to: '/inventario' },
       { label: 'Repuesto-Proveedor' },
@@ -119,7 +119,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
   {
     path: '/inventory/availability',
     title: 'Disponibilidad',
-    description: 'Vista v_available_stock (existencia, reservado y disponible).',
+    description: 'Existencia, reservado y disponible por almacén.',
     breadcrumbs: [
       { label: 'Inventario', to: '/inventario' },
       { label: 'Disponibilidad' },
@@ -166,7 +166,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
   {
     path: '/inventory/docs/:docId',
     title: 'Editor de documento',
-    description: 'Edición, posteo y cancelación de documentos de inventario.',
+    description: 'Edición, publicación y cancelación de documentos de inventario.',
     breadcrumbs: [
       { label: 'Inventario', to: '/inventario' },
       { label: 'Documentos de inventario', to: '/inventory/docs' },
@@ -187,7 +187,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
     path: '/inventory/reorder_suggestions',
     title: 'Sugerencias de reposición',
     description:
-      'Vista de sugerencias calculadas según stock actual y políticas vigentes.',
+      'Sugerencias según las existencias y políticas vigentes.',
     breadcrumbs: [
       { label: 'Inventario', to: '/inventario' },
       { label: 'Sugerencias de reposición' },
@@ -197,7 +197,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
     path: '/inventory/kardex',
     title: 'Movimientos de inventario',
     description:
-      'Trazabilidad por repuesto, almacén, documento y ticket (kardex).',
+      'Trazabilidad por repuesto, almacén, documento y ticket.',
     breadcrumbs: [
       { label: 'Inventario', to: '/inventario' },
       { label: 'Movimientos de inventario' },
@@ -207,7 +207,7 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
     path: '/inventory/costos',
     title: 'Costeo promedio',
     description:
-      'Costo promedio ponderado por repuesto y almacén (part_costs).',
+      'Costo promedio ponderado por repuesto y almacén.',
     breadcrumbs: [
       { label: 'Inventario', to: '/inventario' },
       { label: 'Costeo promedio' },

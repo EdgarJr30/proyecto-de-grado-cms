@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { InventoryDocRow, UUID } from '../../../../types/inventory';
+import type { InventoryDocRow } from '../../../../types/inventory';
 import {
   docTypeBadgeClass,
   docTypeIcon,
@@ -29,12 +29,12 @@ export function InventoryDocsMobileList({
             key={row.id}
             to={`/inventory/docs/${row.id}`}
             className="block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:bg-slate-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30"
-            aria-label={`Abrir documento ${row.doc_no ?? (row.id as UUID).slice(0, 8)}`}
+            aria-label={`Abrir documento ${row.doc_no ?? 'Sin número'}`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <span className="text-sm font-semibold text-slate-900">
-                  {row.doc_no ?? (row.id as UUID).slice(0, 8)}
+                  {row.doc_no ?? 'Sin número'}
                 </span>
                 <div className="mt-1 text-xs text-slate-500">
                   {localizeReference(row.reference) ?? 'Sin referencia'}

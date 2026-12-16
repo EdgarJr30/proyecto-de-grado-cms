@@ -133,7 +133,6 @@ export default function ReorderSuggestionsPage() {
               <InventoryFiltersDropdown
                 icon={Filter}
                 title="Filtros y acciones"
-                description="Filtra sugerencias por almacén, categoría y texto de búsqueda."
                 searchValue={q}
                 searchPlaceholder="Buscar por código o nombre de repuesto..."
                 onSearchChange={setQ}
@@ -143,7 +142,7 @@ export default function ReorderSuggestionsPage() {
                     <span className="inline-flex items-center gap-2 text-[11px] font-semibold px-2 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                       {loading
                         ? 'Cargando…'
-                        : `${rows.length} filas / necesitan=${needsCount}`}
+                        : `${rows.length} en total, ${needsCount} por reponer`}
                     </span>
                     <button
                       onClick={() => void load()}
@@ -163,7 +162,7 @@ export default function ReorderSuggestionsPage() {
                     </button>
                     <button
                       onClick={resetFilters}
-                      className="inline-flex items-center h-9 px-3 rounded-md bg-rose-600 text-sm font-semibold text-white hover:bg-rose-700"
+                      className="inline-flex items-center h-9 px-3 rounded-md border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50"
                       type="button"
                     >
                       <RotateCcw className="h-4 w-4 mr-2" />
@@ -257,13 +256,13 @@ export default function ReorderSuggestionsPage() {
                     (
                     {loading
                       ? 'Cargando…'
-                      : `${rows.length} / necesitan=${needsCount}`}
+                      : `${rows.length} en total, ${needsCount} por reponer`}
                     )
                   </span>
                 </div>
               </div>
 
-              <div className="px-4 py-3 border-b">
+              <div className="empty:hidden px-4 py-3 border-b">
                 <InventoryTopPagination
                   isLoading={loading}
                   canPrev={pagination.canPrev}
@@ -289,7 +288,7 @@ export default function ReorderSuggestionsPage() {
                       <th className="p-4 font-semibold text-right">
                         Reposición sugerida
                       </th>
-                      <th className="p-4 font-semibold">Status</th>
+                      <th className="p-4 font-semibold">Estado</th>
                     </tr>
                   </thead>
 

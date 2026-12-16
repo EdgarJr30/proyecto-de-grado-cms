@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import type { InventoryDocRow, UUID } from '../../../../types/inventory';
+import type { InventoryDocRow } from '../../../../types/inventory';
 import {
   docTypeBadgeClass,
   docTypeIcon,
@@ -54,7 +54,7 @@ export function InventoryDocsTable({ rows }: { rows: InventoryDocRow[] }) {
             {rows.map((row) => {
               const status = statusBadge(row.status);
               const TypeIcon = docTypeIcon(row.doc_type);
-              const label = row.doc_no ?? (row.id as UUID).slice(0, 8);
+              const label = row.doc_no ?? 'Sin número';
 
               return (
                 <tr
@@ -73,9 +73,6 @@ export function InventoryDocsTable({ rows }: { rows: InventoryDocRow[] }) {
                 >
                   <td className="px-5 py-3">
                     <span className="font-semibold text-slate-900">{label}</span>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
-                      {row.doc_no ? (row.id as UUID).slice(0, 8) : '—'}
-                    </div>
                   </td>
 
                   <td className="px-5 py-3">

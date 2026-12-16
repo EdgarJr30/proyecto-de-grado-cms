@@ -309,7 +309,7 @@ function PartVendorsContent({ embedded }: Props) {
           </div>
 
           <div>
-            <label className="text-sm font-medium">Lead time (días)</label>
+            <label className="text-sm font-medium">Entrega (días)</label>
             <input
               type="number"
               min={0}
@@ -330,7 +330,7 @@ function PartVendorsContent({ embedded }: Props) {
           </div>
 
           <div>
-            <label className="text-sm font-medium">MOQ</label>
+            <label className="text-sm font-medium">Pedido mínimo</label>
             <input
               type="number"
               min={0}
@@ -373,10 +373,10 @@ function PartVendorsContent({ embedded }: Props) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div>
-              <label className="text-sm font-medium">Moneda</label>
+              <label className="block text-sm font-medium">Moneda</label>
               <input
                 value={form.currency ?? ''}
                 disabled={isReadOnly || !partId}
@@ -417,7 +417,7 @@ function PartVendorsContent({ embedded }: Props) {
       </form>
 
       <div className="overflow-auto rounded-xl ring-1 ring-gray-200 bg-white">
-        <div className="px-4 py-3 border-b border-slate-100 bg-white">
+        <div className="empty:hidden px-4 py-3 border-b border-slate-100 bg-white">
           <InventoryTopPagination
             isLoading={loading}
             canPrev={pagination.canPrev}
@@ -437,10 +437,10 @@ function PartVendorsContent({ embedded }: Props) {
                 Preferido
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600">
-                Lead time
+                Entrega
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600">
-                MOQ
+                Pedido mínimo
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600">
                 Último precio

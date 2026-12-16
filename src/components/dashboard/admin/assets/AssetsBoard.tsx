@@ -840,7 +840,7 @@ export default function AssetsBoard() {
                           <div className="flex items-center gap-3">
                             <AssetThumb asset={asset} className="h-11 w-11" />
                             <div className="min-w-0">
-                              <div className="truncate font-bold text-slate-950 dark:text-white">
+                              <div className="line-clamp-2 font-bold leading-5 text-slate-950 dark:text-white">
                                 {asset.name}
                               </div>
                               <div className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">

@@ -40,7 +40,6 @@ export default function PartsToolbar(props: {
       <InventoryFiltersDropdown
         icon={Filter}
         title="Filtros"
-        description="Filtra por estado, criticidad, código, nombre o descripción."
         searchValue={q}
         searchPlaceholder="Código, nombre, descripción…"
         onSearchChange={setQ}
@@ -48,7 +47,7 @@ export default function PartsToolbar(props: {
           <>
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold px-2 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
               <Boxes className="h-3.5 w-3.5 text-blue-700" />
-              {totalCount} items
+              {totalCount} en total
             </span>
 
             {selectedCount > 0 ? (
@@ -84,6 +83,7 @@ export default function PartsToolbar(props: {
               Nuevo
             </button>
 
+            {selectedCount > 0 ? (
             <button
               type="button"
               onClick={onBulkDelete}
@@ -98,6 +98,7 @@ export default function PartsToolbar(props: {
               <Trash2 className="h-4 w-4 mr-2" />
               Eliminar selección
             </button>
+            ) : null}
           </>
         }
       >
@@ -129,10 +130,10 @@ export default function PartsToolbar(props: {
               onChange={(e) => setCritFilter(e.target.value as PartCriticality | '')}
             >
               <option value="">Todas</option>
-              <option value="LOW">LOW</option>
-              <option value="MEDIUM">MEDIUM</option>
-              <option value="HIGH">HIGH</option>
-              <option value="CRITICAL">CRITICAL</option>
+              <option value="LOW">Baja</option>
+              <option value="MEDIUM">Media</option>
+              <option value="HIGH">Alta</option>
+              <option value="CRITICAL">Crítica</option>
             </select>
           </div>
         </div>

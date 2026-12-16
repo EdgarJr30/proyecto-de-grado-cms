@@ -1,3 +1,4 @@
+import { formatDateInTimezone } from '../../../../utils/formatDate';
 import type {
   InventoryDocStatus,
   InventoryDocType,
@@ -106,7 +107,7 @@ export function statusBadge(status: InventoryDocStatus) {
 
 export function fmtDate(value: string | null) {
   if (!value) return '—';
-  return new Date(value).toLocaleString();
+  return formatDateInTimezone(value);
 }
 
 export function localizeReference(value: string | null) {

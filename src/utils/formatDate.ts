@@ -35,7 +35,7 @@ export const formatDateInTimezone = (
     return format(zoned, "yyyy-MM-dd'T'HH:mm:ss", { timeZone: tz });
   }
 
-  return format(zoned, "dd/MM/yyyy HH:mm:ss", { timeZone: tz });
+  return format(zoned, "dd/MM/yyyy HH:mm", { timeZone: tz });
 };
 
 /** Muestra una fecha sin hora ('yyyy-MM-dd') como 'dd/MM/yyyy', sin convertir zona horaria. */

@@ -232,7 +232,7 @@ export default function InventoryDocsPage() {
               </div>
             ) : (
               <>
-                <div className="mb-3 rounded-xl border border-slate-200 bg-white px-5 py-3">
+                <div className="empty:hidden mb-3 rounded-xl border border-slate-200 bg-white px-5 py-3">
                   <InventoryTopPagination
                     isLoading={loading}
                     canPrev={pagination.canPrev}
@@ -268,7 +268,7 @@ export default function InventoryDocsPage() {
                 para abrir el apartado de creación guiada.
               </div>
               <div className="mt-1 text-xs text-slate-500">
-                Tip: publicar asigna doc_no automáticamente y genera
+                Tip: publicar asigna el número automáticamente y genera
                 movimientos de inventario. Cancelar crea reversa y luego marca
                 el documento como cancelado.
               </div>

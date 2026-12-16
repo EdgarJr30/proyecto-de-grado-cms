@@ -9,19 +9,19 @@ export function criticalityConfig(value: PartCriticality) {
   switch (value) {
     case 'LOW':
       return {
-        label: 'LOW',
+        label: 'Baja',
         cls: 'bg-slate-50 text-slate-700 border-slate-200',
       };
     case 'MEDIUM':
-      return { label: 'MEDIUM', cls: 'bg-sky-50 text-sky-700 border-sky-200' };
+      return { label: 'Media', cls: 'bg-sky-50 text-sky-700 border-sky-200' };
     case 'HIGH':
       return {
-        label: 'HIGH',
+        label: 'Alta',
         cls: 'bg-amber-50 text-amber-800 border-amber-200',
       };
     case 'CRITICAL':
       return {
-        label: 'CRITICAL',
+        label: 'Crítica',
         cls: 'bg-rose-50 text-rose-700 border-rose-200',
       };
   }

@@ -336,7 +336,7 @@ export default function TicketAssetsPanel({
             </label>
             <button
               type="button"
-              className="mt-1 inline-flex h-[46px] w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-sky-300"
+              className="mt-1 inline-flex h-[46px] w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
               onClick={() => void handleLinkAsset()}
               disabled={
                 !canManageLinks ||

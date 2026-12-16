@@ -325,7 +325,7 @@ export default function VendorsPage() {
 
               {tab === 'vendors' ? (
                 <>
-                  <div className="px-5 py-3 border-b border-slate-100 bg-white">
+                  <div className="empty:hidden px-5 py-3 border-b border-slate-100 bg-white">
                     <InventoryTopPagination
                       isLoading={loading}
                       canPrev={pagination.canPrev}

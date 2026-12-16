@@ -121,7 +121,7 @@ export function TabButton({
         'px-4 py-2 text-sm',
         withBorder && 'border-l border-slate-200',
         active
-          ? 'bg-slate-900 text-white'
+          ? 'bg-blue-600 text-white'
           : 'bg-white hover:bg-slate-50 text-slate-700'
       )}
     >

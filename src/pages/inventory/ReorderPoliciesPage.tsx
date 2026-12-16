@@ -127,7 +127,7 @@ function StatCard({
         </div>
         <div
           className={cx(
-            'h-10 w-10 rounded-xl border flex items-center justify-center',
+            'hidden h-10 w-10 shrink-0 rounded-xl border sm:flex items-center justify-center',
             iconTone
           )}
         >
@@ -400,9 +400,8 @@ export default function ReorderPoliciesPage() {
                 <InventoryFiltersDropdown
                   icon={Filter}
                   title="Filtros y acciones"
-                  description="Filtra políticas por almacén y búsqueda de texto libre."
                   searchValue={q}
-                  searchPlaceholder="Filtra (>= 2 caracteres). Ej: bomba, 27, proveedor..."
+                  searchPlaceholder="Repuesto o almacén. Ej: bomba, 27, proveedor..."
                   onSearchChange={setQ}
                   onSearchSubmit={() => void loadRows()}
                   panelActions={
@@ -413,9 +412,7 @@ export default function ReorderPoliciesPage() {
 
                       {!canWrite ? (
                         <HeaderPill tone="warning">Solo lectura</HeaderPill>
-                      ) : (
-                        <HeaderPill tone="success">Escritura</HeaderPill>
-                      )}
+                      ) : null}
 
                       <button
                         onClick={() => void loadRows()}
@@ -455,7 +452,7 @@ export default function ReorderPoliciesPage() {
                     </>
                   }
                   kpiWidgets={
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
                       <StatCard
                         label="Total políticas"
                         value={kpis.total}
@@ -473,7 +470,7 @@ export default function ReorderPoliciesPage() {
                       <StatCard
                         label="Con punto de reposición"
                         value={kpis.withReorderPoint}
-                        sub="Gatillo distinto a Min"
+                        sub="Distinto al mínimo"
                         icon={<AlertTriangle className="h-5 w-5" />}
                         iconTone="bg-amber-50 text-amber-700 border-amber-200"
                       />
@@ -538,7 +535,7 @@ export default function ReorderPoliciesPage() {
                 </button>
               </div>
 
-              <div className="px-4 py-3 border-b border-slate-100 bg-white">
+              <div className="empty:hidden px-4 py-3 border-b border-slate-100 bg-white">
                 <InventoryTopPagination
                   isLoading={loading}
                   canPrev={pagination.canPrev}
@@ -549,22 +546,22 @@ export default function ReorderPoliciesPage() {
               </div>
 
               <div className="overflow-auto">
-                <table className="min-w-[1120px] w-full text-sm">
+                <table className="min-w-[900px] w-full text-sm">
                   <thead className="bg-slate-50 sticky top-0 z-10">
                     <tr className="text-left text-xs text-slate-600">
-                      <th className="p-4 font-semibold w-[360px]">Repuesto</th>
-                      <th className="p-4 font-semibold w-[280px]">Almacén</th>
-                      <th className="p-4 font-semibold text-right w-[110px]">Min</th>
-                      <th className="p-4 font-semibold text-right w-[110px]">Max</th>
-                      <th className="p-4 font-semibold text-right w-[130px]">
+                      <th className="px-3 py-3 font-semibold">Repuesto</th>
+                      <th className="px-3 py-3 font-semibold">Almacén</th>
+                      <th className="px-3 py-3 font-semibold text-right">Min</th>
+                      <th className="px-3 py-3 font-semibold text-right">Max</th>
+                      <th className="px-3 py-3 font-semibold text-right">
                         Reposición
                       </th>
-                      <th className="p-4 font-semibold text-right w-[120px]">
+                      <th className="px-3 py-3 font-semibold text-right">
                         Seguridad
                       </th>
-                      <th className="p-4 font-semibold text-right w-[110px]">Plazo</th>
-                      <th className="p-4 font-semibold w-[260px]">Proveedor</th>
-                      <th className="p-4 font-semibold w-[180px] text-right">
+                      <th className="px-3 py-3 font-semibold text-right">Plazo</th>
+                      <th className="px-3 py-3 font-semibold">Proveedor</th>
+                      <th className="px-3 py-3 font-semibold text-right">
                         Acciones
                       </th>
                     </tr>
@@ -581,42 +578,36 @@ export default function ReorderPoliciesPage() {
 
                       return (
                         <tr key={r.id} className="hover:bg-slate-50/70">
-                          <td className="p-4">
-                            <div className="flex items-start justify-between gap-3">
+                          <td className="px-3 py-3">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                               <div className="min-w-0">
-                                <div className="text-sm font-semibold text-slate-900 truncate">
+                                <div className="text-sm font-semibold text-slate-900">
                                   {partName}
-                                </div>
-                                <div className="mt-1 text-xs text-slate-500 font-mono truncate">
-                                  {r.part_id}
                                 </div>
                               </div>
                               <HeaderPill tone={hasReorderPoint ? 'info' : 'neutral'}>
-                                {hasReorderPoint ? 'RP' : 'Min'}
+                                {hasReorderPoint ? 'Por punto' : 'Por mínimo'}
                               </HeaderPill>
                             </div>
                           </td>
 
-                          <td className="p-4">
+                          <td className="px-3 py-3">
                             <div className="min-w-0">
-                              <div className="text-sm font-semibold text-slate-900 truncate">
+                              <div className="text-sm font-semibold text-slate-900">
                                 {whName}
-                              </div>
-                              <div className="mt-1 text-xs text-slate-500 font-mono truncate">
-                                {r.warehouse_id}
                               </div>
                             </div>
                           </td>
 
-                          <td className="p-4 text-right tabular-nums font-semibold text-slate-900">
+                          <td className="px-3 py-3 text-right tabular-nums font-semibold text-slate-900">
                             {fmtNum(r.min_qty ?? 0)}
                           </td>
 
-                          <td className="p-4 text-right tabular-nums text-slate-700">
+                          <td className="px-3 py-3 text-right tabular-nums text-slate-700">
                             {fmtNum(r.max_qty)}
                           </td>
 
-                          <td className="p-4 text-right tabular-nums">
+                          <td className="px-3 py-3 text-right tabular-nums">
                             {r.reorder_point === null ? (
                               <span className="text-slate-500">—</span>
                             ) : (
@@ -626,11 +617,11 @@ export default function ReorderPoliciesPage() {
                             )}
                           </td>
 
-                          <td className="p-4 text-right tabular-nums text-slate-700">
+                          <td className="px-3 py-3 text-right tabular-nums text-slate-700">
                             {fmtNum(r.safety_stock)}
                           </td>
 
-                          <td className="p-4 text-right tabular-nums text-slate-700">
+                          <td className="px-3 py-3 text-right tabular-nums text-slate-700">
                             {r.lead_time_days === null ? (
                               <span className="text-slate-500">—</span>
                             ) : (
@@ -638,18 +629,15 @@ export default function ReorderPoliciesPage() {
                             )}
                           </td>
 
-                          <td className="p-4">
+                          <td className="px-3 py-3">
                             <div className="min-w-0">
-                              <div className="text-sm font-semibold text-slate-900 truncate">
+                              <div className="text-sm font-semibold text-slate-900">
                                 {r.preferred_vendor_id ? vendorName : '—'}
-                              </div>
-                              <div className="mt-1 text-xs text-slate-500 font-mono truncate">
-                                {r.preferred_vendor_id ?? '—'}
                               </div>
                             </div>
                           </td>
 
-                          <td className="p-4">
+                          <td className="px-3 py-3">
                             <div className="flex justify-end gap-2">
                               <button
                                 className="h-9 px-3 rounded-md border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
@@ -697,17 +685,6 @@ export default function ReorderPoliciesPage() {
                 onNext={pagination.goNext}
               />
 
-              <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                <div>
-                  Consejo: usa <span className="font-mono">reorder_point</span> si
-                  quieres un gatillo distinto a{' '}
-                  <span className="font-mono">min_qty</span>.
-                </div>
-                <div className="flex items-center gap-2">
-                  <HeaderPill>Encabezado fijo</HeaderPill>
-                  <HeaderPill>Diseño ERP</HeaderPill>
-                </div>
-              </div>
             </div>
           </div>
         </section>

@@ -1,3 +1,4 @@
+import { formatDateInTimezone } from '../../../../../utils/formatDate';
 // src/pages/inventory/costing/PartCostsPage/components/PartCostsTable.tsx
 import { type RefObject } from 'react';
 import type { VPartCostRow } from '../../../../../types/inventory';
@@ -37,10 +38,8 @@ export function PartCostsTable({
   return (
     <div className="hidden md:block">
       <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-        <div className="h-11 border-b border-slate-200 bg-emerald-50/60" />
-
-        <div className="-mt-6 p-4">
-          <div className="overflow-auto rounded-xl ring-1 ring-slate-200 bg-white">
+        <div>
+          <div className="overflow-auto bg-white">
             <table className="min-w-full divide-y divide-slate-200">
               <thead className="bg-slate-50 sticky top-0 z-10">
                 <tr>
@@ -74,9 +73,6 @@ export function PartCostsTable({
                     Actualizado
                   </th>
 
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600">
-                    IDs
-                  </th>
                 </tr>
               </thead>
 
@@ -84,7 +80,7 @@ export function PartCostsTable({
                 {isLoading ? (
                   <tr>
                     <td
-                      colSpan={6}
+                      colSpan={5}
                       className="py-10 text-center text-slate-400"
                     >
                       Cargando…
@@ -93,7 +89,7 @@ export function PartCostsTable({
                 ) : rows.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={6}
+                      colSpan={5}
                       className="py-10 text-center text-slate-400"
                     >
                       Sin resultados.
@@ -146,21 +142,11 @@ export function PartCostsTable({
                           <div className="text-sm font-semibold text-slate-900">
                             {partLabel}
                           </div>
-                          <div className="mt-0.5 text-xs text-slate-500 font-mono">
-                            {r.part_code
-                              ? `Repuesto: ${r.part_code}`
-                              : 'Repuesto: —'}
-                          </div>
                         </td>
 
                         <td className="px-4 py-4 min-w-[240px]">
                           <div className="text-sm text-slate-900">
                             {whLabel}
-                          </div>
-                          <div className="mt-0.5 text-xs text-slate-500 font-mono">
-                            {r.warehouse_code
-                              ? `ALM: ${r.warehouse_code}`
-                              : 'ALM: —'}
                           </div>
                         </td>
 
@@ -171,29 +157,9 @@ export function PartCostsTable({
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap text-sm text-slate-700">
-                          {new Date(r.updated_at).toLocaleString()}
+                          {formatDateInTimezone(r.updated_at)}
                         </td>
 
-                        <td className="px-4 py-4 min-w-[420px]">
-                          <div className="grid grid-cols-2 gap-2">
-                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-                              <div className="text-[11px] text-slate-500">
-                                ID de repuesto
-                              </div>
-                              <div className="mt-0.5 text-xs font-mono text-slate-800 break-all">
-                                {r.part_id}
-                              </div>
-                            </div>
-                            <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-                              <div className="text-[11px] text-slate-500">
-                                ID de almacén
-                              </div>
-                              <div className="mt-0.5 text-xs font-mono text-slate-800 break-all">
-                                {r.warehouse_id}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
                       </tr>
                     );
                   })

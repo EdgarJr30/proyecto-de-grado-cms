@@ -485,7 +485,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                         <StatusChip value={t.status ?? 'Nueva'} />
                       </div>
                       <div className="mt-3 text-xs text-gray-500">
-                        {formatDateInTimezone(t.created_at).slice(0, 16)}
+                        {formatDateInTimezone(t.created_at)}
                       </div>
                     </div>
                     {cover ? (
@@ -785,7 +785,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                             </select>
                           </td>
                           <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700">
-                            {formatDateInTimezone(t.created_at).slice(0, 16)}
+                            {formatDateInTimezone(t.created_at)}
                           </td>
                           <td
                             className="px-4 py-3 border-b border-gray-100 whitespace-nowrap"

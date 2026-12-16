@@ -42,7 +42,6 @@ export function WarehousesToolbar({
       <InventoryFiltersDropdown
         icon={Filter}
         title="Filtros"
-        description="Filtra almacenes por código, nombre, ubicación y estado."
         searchValue={query}
         searchPlaceholder="Código, nombre o ubicación..."
         onSearchChange={onQueryChange}
@@ -65,7 +64,7 @@ export function WarehousesToolbar({
 
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold px-2 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
               <Boxes className="h-3.5 w-3.5 text-blue-700" />
-              {totalCount} items
+              {totalCount} en total
             </span>
 
             {selectedCount > 0 ? (
@@ -101,6 +100,7 @@ export function WarehousesToolbar({
               Nuevo
             </button>
 
+            {selectedCount > 0 ? (
             <button
               type="button"
               onClick={onBulkDelete}
@@ -115,6 +115,7 @@ export function WarehousesToolbar({
               <Trash2 className="h-4 w-4 mr-2" />
               Eliminar selección
             </button>
+            ) : null}
           </>
         }
       >

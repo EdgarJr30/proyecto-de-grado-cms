@@ -359,7 +359,7 @@ export default function TicketToolsPanel({
         <div className="mt-4 flex justify-end">
           <button
             type="button"
-            className="inline-flex w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-sky-300 sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300 sm:w-auto"
             onClick={() => void onReserve()}
             disabled={loading || !toolId}
           >
@@ -492,7 +492,7 @@ export default function TicketToolsPanel({
                           </select>
                           <button
                             type="button"
-                            className="h-8 rounded-md bg-sky-600 px-3 text-xs font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-sky-300"
+                            className="h-8 rounded-md bg-blue-600 px-3 text-xs font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
                             onClick={() => void onReturn(row)}
                             disabled={
                               row.status !== 'CHECKED_OUT' ||

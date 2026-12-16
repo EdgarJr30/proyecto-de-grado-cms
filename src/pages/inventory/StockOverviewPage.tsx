@@ -226,7 +226,6 @@ export default function StockOverviewPage() {
               <InventoryFiltersDropdown
                 icon={Boxes}
                 title="Filtros de disponibilidad"
-                description="Vista de existencias, reservas y disponible real."
                 searchValue={query}
                 searchPlaceholder="Código o nombre del repuesto, almacén..."
                 onSearchChange={setQuery}
@@ -391,8 +390,7 @@ export default function StockOverviewPage() {
 
             <div className="px-5 py-4 border-t border-slate-100 bg-white">
               <div className="text-xs text-slate-500">
-                Tip: “Disponible” viene de{' '}
-                <span className="font-mono">on_hand_qty - reserved_qty</span>.
+                “Disponible” es lo que hay en existencia menos lo reservado.
               </div>
             </div>
           </div>

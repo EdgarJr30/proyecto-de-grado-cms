@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePermissions } from '../../../../rbac/PermissionsContext';
 import { showToastError } from '../../../../notifications';
 
-import type { UUID, VPartCostRow } from '../../../../types/inventory';
+import type { VPartCostRow } from '../../../../types/inventory';
 import { listPartCosts } from '../../../../services/inventory/partCostsService';
 
 import { PageShell } from './components/PageShell';
@@ -47,8 +47,6 @@ export default function PartCostsPage() {
   const [indeterminate, setIndeterminate] = useState(false);
 
   // filtros
-  const [warehouseId, setWarehouseId] = useState<UUID | ''>('');
-  const [partId, setPartId] = useState<UUID | ''>('');
   const [q, setQ] = useState('');
 
   // sorting (client-side)
@@ -62,8 +60,6 @@ export default function PartCostsPage() {
       const res = await listPartCosts({
         limit: 1000,
         offset: 0,
-        warehouseId: warehouseId || undefined,
-        partId: partId || undefined,
         q,
       });
       setRows(res.rows);
@@ -155,10 +151,6 @@ export default function PartCostsPage() {
           // filtros
           q={q}
           onChangeQ={setQ}
-          warehouseId={warehouseId}
-          onChangeWarehouseId={setWarehouseId}
-          partId={partId}
-          onChangePartId={setPartId}
           // sorting
           sortKey={sortKey}
           sortDir={sortDir}
@@ -168,7 +160,7 @@ export default function PartCostsPage() {
         />
 
         <section className="flex-1 min-h-0 overflow-auto px-4 md:px-6 lg:px-8 pb-6">
-          <div className="mb-3 rounded-xl border border-slate-200 bg-white px-5 py-3">
+          <div className="empty:hidden mb-3 rounded-xl border border-slate-200 bg-white px-5 py-3">
             <InventoryTopPagination
               isLoading={isLoading}
               canPrev={pagination.canPrev}

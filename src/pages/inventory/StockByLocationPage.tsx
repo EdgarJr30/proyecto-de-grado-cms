@@ -1,3 +1,4 @@
+import { formatDateInTimezone } from '../../utils/formatDate';
 import { useEffect, useMemo, useState } from 'react';
 import { Filter } from 'lucide-react';
 import { usePermissions } from '../../rbac/PermissionsContext';
@@ -113,7 +114,6 @@ export default function StockByLocationPage() {
               <InventoryFiltersDropdown
                 icon={Filter}
                 title="Filtros"
-                description="Filtra por almacén, código de repuesto y ubicación."
                 searchValue={query}
                 searchPlaceholder="Código, nombre, almacén, ubicación..."
                 onSearchChange={setQuery}
@@ -148,7 +148,7 @@ export default function StockByLocationPage() {
                 </span>
               </div>
 
-              <div className="px-4 py-3 border-b border-slate-100 bg-white">
+              <div className="empty:hidden px-4 py-3 border-b border-slate-100 bg-white">
                 <InventoryTopPagination
                   isLoading={loading}
                   canPrev={pagination.canPrev}
@@ -198,7 +198,7 @@ export default function StockByLocationPage() {
                               {fmtQty(r.qty)}
                             </td>
                             <td className="px-4 py-3 text-xs text-slate-500">
-                              {new Date(r.updated_at).toLocaleString('es-DO')}
+                              {formatDateInTimezone(r.updated_at)}
                             </td>
                           </tr>
                         ))}

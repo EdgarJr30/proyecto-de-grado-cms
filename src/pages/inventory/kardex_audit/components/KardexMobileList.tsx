@@ -1,3 +1,4 @@
+import { formatDateInTimezone } from '../../../../utils/formatDate';
 import type { VInventoryKardexRow } from '../../../../types/inventory/inventoryKardex';
 import { ArrowDownLeft, ArrowUpRight, Pencil, FileSearch } from 'lucide-react';
 import { GhostButton } from './buttons';
@@ -74,13 +75,7 @@ function labelStatus(s: VInventoryKardexRow['status']) {
 
 function shortWhen(iso: string) {
   const d = new Date(iso);
-  return d.toLocaleString(undefined, {
-    year: 'numeric',
-    month: 'short',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
+  return formatDateInTimezone(d.toISOString());
 }
 
 export function KardexMobileList({
@@ -97,11 +92,11 @@ export function KardexMobileList({
   onRowClick: (r: VInventoryKardexRow) => void;
 }) {
   if (isLoading) {
-    return <div className="py-10 text-center text-slate-400">Cargando…</div>;
+    return <div className="py-10 text-center text-slate-400 md:hidden">Cargando…</div>;
   }
   if (rows.length === 0) {
     return (
-      <div className="py-10 text-center text-slate-400">Sin resultados.</div>
+      <div className="py-10 text-center text-slate-400 md:hidden">Sin resultados.</div>
     );
   }
 
@@ -127,10 +122,8 @@ export function KardexMobileList({
               selected && 'ring-2 ring-indigo-300/40'
             )}
           >
-            {/* Top strip */}
-            <div className="h-10 rounded-t-2xl border-b border-slate-200 bg-indigo-50/50" />
 
-            <div className="p-4 -mt-5">
+            <div className="p-4">
               {/* Row header */}
               <div className="flex items-start gap-3">
                 <input

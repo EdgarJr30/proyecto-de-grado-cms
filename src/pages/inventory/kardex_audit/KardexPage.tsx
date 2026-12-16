@@ -1,3 +1,4 @@
+import { formatDateInTimezone } from '../../../utils/formatDate';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -547,7 +548,7 @@ export default function KardexPage() {
                   </h3>
                   <p className="mt-1 text-xs text-slate-500">
                     {detailRow.doc_no ?? 'SIN-NO'} · {labelDocType(detailRow.doc_type)} ·{' '}
-                    {new Date(detailRow.occurred_at).toLocaleString()}
+                    {formatDateInTimezone(detailRow.occurred_at)}
                   </p>
                 </div>
                 <button
@@ -594,7 +595,7 @@ export default function KardexPage() {
                 <div className="mt-1 text-sm text-slate-800">
                   <div>
                     <span className="font-medium">Fecha:</span>{' '}
-                    {new Date(detailRow.occurred_at).toLocaleString()}
+                    {formatDateInTimezone(detailRow.occurred_at)}
                   </div>
                   <div>
                     <span className="font-medium">Lado:</span>{' '}

@@ -814,7 +814,7 @@ export default function InventoryDocEditorPage() {
 
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
               {/* LEFT */}
-              <div className="xl:col-span-4 space-y-5">
+              <div className="xl:col-span-3 space-y-5">
                 <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
                   <div className="px-5 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -823,7 +823,7 @@ export default function InventoryDocEditorPage() {
                       </div>
                       <div>
                         <div className="text-sm font-semibold">
-                          Header del documento
+                          Datos del documento
                         </div>
                         <div className="text-[11px] text-slate-500">
                           {doc ? `Estado: ${labelStatus(doc.status)}` : 'Cargando…'}
@@ -1047,7 +1047,7 @@ export default function InventoryDocEditorPage() {
               </div>
 
               {/* RIGHT */}
-              <div className="xl:col-span-8 space-y-5">
+              <div className="xl:col-span-9 space-y-5">
                 <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
                   <div className="px-5 py-4 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
@@ -1172,8 +1172,7 @@ export default function InventoryDocEditorPage() {
                 </div>
 
                 <div className="text-xs text-slate-500">
-                  Regla SQL: SALIDA/TRANSFERENCIA validan inventario suficiente
-                  al publicar. AJUSTE permite cantidad +/- (≠0).
+                  Las salidas y transferencias comprueban que haya existencias al publicar. Un ajuste puede sumar o restar.
                 </div>
               </div>
             </div>

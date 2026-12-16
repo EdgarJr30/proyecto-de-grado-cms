@@ -7,7 +7,7 @@ import type { OptionRow } from '../../../../services/inventory/lookupsService';
 import type { UUID } from '../../../../types/inventory/common';
 import { InventoryFiltersDropdown } from '../../components/InventoryFiltersDropdown';
 import { InventoryTopPagination } from '../../components/InventoryPaginationNav';
-import { DangerButton, PrimaryButton } from './buttons';
+import { GhostButton, PrimaryButton } from './buttons';
 
 function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ');
@@ -139,25 +139,17 @@ export function KardexToolbar({
       <InventoryFiltersDropdown
         icon={Filter}
         title="Filtros y acciones"
-        description={
-          <>
-            Filtra por repuesto, almacén, fechas, documento, ticket y tipo.
-            {selectedCount > 0 ? (
-              <span className="ml-1">
-                <span className="font-semibold text-slate-700">
-                  {selectedCount}
-                </span>{' '}
-                seleccionado(s).
-              </span>
-            ) : null}
-          </>
-        }
         searchValue={q}
-        searchPlaceholder="doc_no, referencia, repuesto, almacén, ubicación..."
+        searchPlaceholder="Documento, referencia, repuesto, almacén, ubicación..."
         onSearchChange={onChangeQ}
         onSearchSubmit={onApply}
         panelActions={
           <>
+            {selectedCount > 0 ? (
+              <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700">
+                {selectedCount} seleccionados
+              </span>
+            ) : null}
             <PrimaryButton
               onClick={onApply}
               disabled={isLoading}
@@ -167,31 +159,27 @@ export function KardexToolbar({
               Aplicar
             </PrimaryButton>
 
-            <PrimaryButton
+            <GhostButton
               onClick={onRefresh}
               disabled={isLoading}
               icon={RefreshCw}
               title={isLoading ? 'Cargando...' : 'Recargar resultados'}
             >
               Recargar
-            </PrimaryButton>
+            </GhostButton>
 
-            <DangerButton
+            <GhostButton
               onClick={onReset}
               disabled={isLoading}
               icon={RotateCcw}
               title={isLoading ? 'Cargando...' : 'Reiniciar filtros'}
             >
               Reiniciar
-            </DangerButton>
+            </GhostButton>
           </>
         }
         footer={
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-xs text-slate-500">
-              Consejo: escribe en “Búsqueda” para filtrar por doc_no,
-              referencia, repuesto, almacén o ubicación.
-            </div>
             <InventoryTopPagination
               isLoading={isLoading}
               canPrev={page > 1}
@@ -219,7 +207,7 @@ export function KardexToolbar({
               <option value="">{optionsLoading ? 'Cargando...' : 'Todos'}</option>
               {parts.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.id ? `${p.id} — ${p.label}` : p.label}
+                  {p.label}
                 </option>
               ))}
             </select>
@@ -241,7 +229,7 @@ export function KardexToolbar({
               <option value="">{optionsLoading ? 'Cargando...' : 'Todos'}</option>
               {warehouses.map((w) => (
                 <option key={w.id} value={w.id}>
-                  {w.id ? `${w.id} — ${w.label}` : w.label}
+                  {w.label}
                 </option>
               ))}
             </select>

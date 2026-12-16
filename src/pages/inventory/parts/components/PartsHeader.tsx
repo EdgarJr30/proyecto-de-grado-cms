@@ -85,6 +85,7 @@ export default function PartsHeader(props: {
                 Nuevo
               </button>
 
+              {selectedCount > 0 ? (
               <button
                 type="button"
                 onClick={onBulkDelete}
@@ -99,6 +100,7 @@ export default function PartsHeader(props: {
                 <Trash2 className="h-4 w-4 mr-2" />
                 Eliminar selección
               </button>
+              ) : null}
             </div>
           </div>
         </div>

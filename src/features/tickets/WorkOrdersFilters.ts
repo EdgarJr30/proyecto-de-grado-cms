@@ -39,9 +39,9 @@ export const WorkOrdersFilters: FilterSchema<WorkOrdersFilterKey> = {
       type: 'multiselect',
       label: 'Todas las prioridades',
       options: [
-        { label: 'Baja', value: 'baja' },
-        { label: 'Media', value: 'media' },
-        { label: 'Alta', value: 'alta' },
+        { label: 'Baja', value: 'Baja' },
+        { label: 'Media', value: 'Media' },
+        { label: 'Alta', value: 'Alta' },
       ],
       responsive: 'bar',
     },

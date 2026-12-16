@@ -4,7 +4,7 @@ import type { CsvHeader, CsvRow } from '../../utils/csv';
 import { recordActivity } from '../activityLogService';
 import { assigneeOrFilter } from '../ticketService';
 
-export type Priority = 'baja' | 'media' | 'alta';
+export type Priority = 'Baja' | 'Media' | 'Alta';
 export type Status = 'Pendiente' | 'En Ejecución' | 'Finalizadas';
 export const Locations = [
   'Operadora de Servicios Alimenticios',
@@ -197,9 +197,7 @@ function buildQuery(filters: WorkOrdersFilters) {
         `title.ilike.${term}`,
         `description.ilike.${term}`,
         `requester.ilike.${term}`,
-        `location_id.ilike.${term}`,
         `status.ilike.${term}`,
-        `priority.ilike.${term}`,
         `email.ilike.${term}`,
         `phone.ilike.${term}`,
         `comments.ilike.${term}`,

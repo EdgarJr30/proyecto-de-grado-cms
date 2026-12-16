@@ -7,7 +7,7 @@ import type {
 
 import { Filter, Plus, RefreshCw, RotateCcw, ShieldAlert } from 'lucide-react';
 import { InventoryFiltersDropdown } from '../../components/InventoryFiltersDropdown';
-import { GhostButton, PrimaryButton } from './buttons';
+import { GhostButton } from './buttons';
 import {
   DOC_STATUSES,
   DOC_TYPES,
@@ -61,9 +61,8 @@ export function InventoryDocsToolbar({
       <InventoryFiltersDropdown
         icon={Filter}
         title="Filtros de documentos"
-        description="Consulta documentos por tipo, estado, almacén, ticket y fecha."
         searchValue={q}
-        searchPlaceholder="doc_no o referencia..."
+        searchPlaceholder="Número o referencia..."
         onSearchChange={onQChange}
         panelActions={
           <>
@@ -86,14 +85,14 @@ export function InventoryDocsToolbar({
               </GhostButton>
             )}
 
-            <PrimaryButton
+            <GhostButton
               onClick={onRefresh}
               disabled={isLoading}
               icon={RefreshCw}
               title={isLoading ? 'Cargando...' : 'Recargar resultados'}
             >
               Recargar
-            </PrimaryButton>
+            </GhostButton>
 
             <GhostButton
               onClick={onReset}

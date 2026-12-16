@@ -29,7 +29,6 @@ export function PartCategoriesToolbar({
       <InventoryFiltersDropdown
         icon={Filter}
         title="Filtros"
-        description="Filtra categorías por nombre, padre o ruta."
         searchValue={search}
         searchPlaceholder="Nombre o ruta de la categoría..."
         onSearchChange={onSearchChange}
@@ -37,7 +36,7 @@ export function PartCategoriesToolbar({
           <>
             <span className="inline-flex items-center gap-2 text-[11px] font-semibold px-2 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
               <Boxes className="h-3.5 w-3.5 text-blue-700" />
-              {totalCount} items
+              {totalCount} en total
             </span>
 
             {selectedCount > 0 ? (
@@ -73,6 +72,7 @@ export function PartCategoriesToolbar({
               Nueva categoría
             </button>
 
+            {selectedCount > 0 ? (
             <button
               type="button"
               onClick={onBulkDelete}
@@ -94,6 +94,7 @@ export function PartCategoriesToolbar({
               <Trash2 className="h-4 w-4 mr-2" />
               Eliminar selección
             </button>
+            ) : null}
           </>
         }
       />

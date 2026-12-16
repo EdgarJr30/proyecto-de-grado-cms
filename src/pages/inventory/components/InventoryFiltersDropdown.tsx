@@ -8,7 +8,6 @@ function cx(...classes: Array<string | false | null | undefined>) {
 export function InventoryFiltersDropdown({
   icon: Icon,
   title,
-  description,
   searchValue,
   searchPlaceholder,
   onSearchChange,
@@ -21,7 +20,6 @@ export function InventoryFiltersDropdown({
 }: {
   icon: LucideIcon;
   title: string;
-  description?: ReactNode;
   searchValue: string;
   searchPlaceholder: string;
   onSearchChange: (value: string) => void;
@@ -33,6 +31,7 @@ export function InventoryFiltersDropdown({
   defaultDesktopOpen?: boolean;
 }) {
   const panelId = useId();
+  const hasPanel = Boolean(children || footer);
   const [isOpen, setIsOpen] = useState(defaultDesktopOpen);
 
   useEffect(() => {
@@ -58,8 +57,9 @@ export function InventoryFiltersDropdown({
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {hasPanel ? (
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
@@ -87,9 +87,10 @@ export function InventoryFiltersDropdown({
               )}
             />
           </button>
+          ) : null}
 
           <form
-            className="relative flex-1"
+            className="relative min-w-48 flex-1"
             onSubmit={(event) => {
               event.preventDefault();
               onSearchSubmit?.();
@@ -121,22 +122,20 @@ export function InventoryFiltersDropdown({
               </button>
             ) : null}
           </form>
+
+          {/* Siempre a la vista: en el teléfono el panel arranca cerrado. */}
+          {panelActions ? (
+            <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto">
+              {panelActions}
+            </div>
+          ) : null}
         </div>
 
-        {isOpen ? (
+        {kpiWidgets}
+
+        {hasPanel && isOpen ? (
           <div id={panelId} className="space-y-4">
-            {description ? (
-              <div className="text-xs text-slate-500">{description}</div>
-            ) : null}
-
-            {panelActions ? (
-              <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-                {panelActions}
-              </div>
-            ) : null}
-
             {children}
-            {kpiWidgets}
             {footer}
           </div>
         ) : null}

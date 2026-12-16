@@ -393,9 +393,6 @@ export default function ReorderPolicyModal({
                               {partLabelById?.get(editor.part_id as UUID) ??
                                 '—'}
                             </div>
-                            <div className="mt-1 text-xs text-slate-500 font-mono break-all">
-                              {editor.part_id}
-                            </div>
                           </div>
                         )}
                       </Field>
@@ -428,9 +425,6 @@ export default function ReorderPolicyModal({
                               {warehouseLabelById?.get(
                                 editor.warehouse_id as UUID
                               ) ?? editor.warehouse_id}
-                            </div>
-                            <div className="mt-1 text-xs text-slate-500 font-mono break-all">
-                              {editor.warehouse_id}
                             </div>
                           </div>
                         )}
@@ -485,10 +479,7 @@ export default function ReorderPolicyModal({
                       </div>
 
                       <div className="mt-3 text-xs text-slate-500">
-                        Nota: si{' '}
-                        <span className="font-mono">reorder_point</span> está
-                        null, usa <span className="font-mono">min_qty</span>{' '}
-                        como gatillo.
+                        Si no defines punto de reposición, se usa la cantidad mínima.
                       </div>
                     </div>
                   )}
@@ -583,8 +574,7 @@ export default function ReorderPolicyModal({
                         />
                       </Field>
                       <div className="text-xs text-slate-500">
-                        Si está null usa{' '}
-                        <span className="font-mono">min_qty</span>.
+                        Si lo dejas vacío se usa la cantidad mínima.
                       </div>
                     </div>
 
@@ -651,15 +641,15 @@ export default function ReorderPolicyModal({
                   </div>
                   <ul className="mt-3 text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5">
                     <li>
-                      <span className="font-mono">min_qty</span> debe ser ≥ 0.
+                      La cantidad mínima debe ser ≥ 0.
                     </li>
                     <li>
-                      Si defines <span className="font-mono">max_qty</span>,
-                      idealmente ≥ <span className="font-mono">min_qty</span>.
+                      Si defines cantidad máxima,
+                      idealmente ≥ la mínima.
                     </li>
                     <li>
-                      <span className="font-mono">reorder_point</span> puede ser
-                      distinto a Min.
+                      El punto de reposición puede ser
+                      distinto a la mínima.
                     </li>
                   </ul>
                 </div>
@@ -671,7 +661,7 @@ export default function ReorderPolicyModal({
           <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-sm text-slate-600 dark:text-slate-300">
-                Configura <span className="font-mono">min_qty</span> primero.
+                Empieza por la cantidad mínima.
               </div>
 
               <div className="flex items-center justify-end gap-2">

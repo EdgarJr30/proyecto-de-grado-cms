@@ -1,3 +1,4 @@
+import { formatDay } from '../../../utils/formatDate';
 import React, { useState, useEffect, useCallback, useRef, type JSX } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -746,7 +747,7 @@ export default function EditWorkOrdersModal({
             <input
               type="text"
               name="incident_date"
-              value={edited.incident_date}
+              value={formatDay(edited.incident_date)}
               readOnly
               className={readOnlyControlClass}
             />
@@ -1088,9 +1089,9 @@ export default function EditWorkOrdersModal({
               className={`${editableControlClass} cursor-pointer${disabledSoftClass}`}
               disabled={isReadOnly}
             >
-              <option value="baja">🔻 Baja</option>
-              <option value="media">🔸 Media</option>
-              <option value="alta">🔺 Alta</option>
+              <option value="Baja">Baja</option>
+              <option value="Media">Media</option>
+              <option value="Alta">Alta</option>
             </select>
           </div>
 
@@ -1688,7 +1689,7 @@ export default function EditWorkOrdersModal({
               Los cambios se aplican a la orden actual y se reflejan en tablero, lista, inventario y activos vinculados.
             </span>
           </div>
-          <div className="flex flex-wrap justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2 lg:shrink-0">
         <button
           type="button"
           onClick={onClose}

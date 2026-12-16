@@ -379,7 +379,7 @@ export default function ToolsPage() {
           <div className="px-4 py-6 md:px-6 lg:px-8">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="border-b border-slate-200 p-4">
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <Wrench className="h-5 w-5 text-sky-700" />
@@ -387,12 +387,9 @@ export default function ToolsPage() {
                         Herramientas de trabajo
                       </h2>
                     </div>
-                    <p className="mt-1 text-sm text-slate-500">
-                      Controla unidades físicas, ubicación, estado, calibración y disponibilidad.
-                    </p>
                   </div>
 
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center xl:shrink-0 xl:flex-nowrap">
                     <input
                       className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                       value={query}
@@ -426,10 +423,10 @@ export default function ToolsPage() {
                       type="button"
                       onClick={openCreate}
                       disabled={!canManage}
-                      className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-sky-300"
+                      className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
                     >
                       <Plus className="h-4 w-4" />
-                      Nueva herramienta
+                      <span className="whitespace-nowrap">Nueva herramienta</span>
                     </button>
                   </div>
                 </div>
@@ -838,7 +835,7 @@ export default function ToolsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-sky-300"
+                  className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
                 >
                   {submitting ? 'Guardando...' : 'Guardar'}
                 </button>

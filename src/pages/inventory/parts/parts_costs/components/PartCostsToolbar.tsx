@@ -1,6 +1,6 @@
 import { DollarSign, RefreshCw } from 'lucide-react';
 import { InventoryFiltersDropdown } from '../../../components/InventoryFiltersDropdown';
-import { PrimaryButton } from './buttons';
+import { GhostButton } from './buttons';
 
 type SortKey = 'updated_at' | 'avg_unit_cost' | 'part_code' | 'warehouse_code';
 type SortDir = 'asc' | 'desc';
@@ -11,11 +11,7 @@ export function PartCostsToolbar({
   q,
   onChangeQ,
 
-  warehouseId,
-  onChangeWarehouseId,
 
-  partId,
-  onChangePartId,
 
   sortKey,
   sortDir,
@@ -29,11 +25,7 @@ export function PartCostsToolbar({
   q: string;
   onChangeQ: (v: string) => void;
 
-  warehouseId: string;
-  onChangeWarehouseId: (v: string) => void;
 
-  partId: string;
-  onChangePartId: (v: string) => void;
 
   sortKey: SortKey;
   sortDir: SortDir;
@@ -47,55 +39,24 @@ export function PartCostsToolbar({
       <InventoryFiltersDropdown
         icon={DollarSign}
         title="Filtros y orden"
-        description="Consulta el costo promedio ponderado por repuesto y almacén."
         searchValue={q}
         searchPlaceholder="Código o nombre de repuesto / almacén…"
         onSearchChange={onChangeQ}
         panelActions={
-          <PrimaryButton
+          <GhostButton
             onClick={onReload}
             disabled={isLoading}
             icon={RefreshCw}
             title={isLoading ? 'Cargando…' : undefined}
           >
             Recargar
-          </PrimaryButton>
+          </GhostButton>
         }
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div className="md:col-span-3">
             <label className="block text-xs font-medium text-slate-700">
-              ID de almacén
-            </label>
-            <input
-              value={warehouseId}
-              onChange={(e) => onChangeWarehouseId(e.target.value)}
-              placeholder="uuid de almacén"
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
-            />
-            <div className="mt-1 text-[11px] text-slate-500">
-              (Por ahora) filtra por UUID.
-            </div>
-          </div>
-
-          <div className="md:col-span-3">
-            <label className="block text-xs font-medium text-slate-700">
-              ID de repuesto
-            </label>
-            <input
-              value={partId}
-              onChange={(e) => onChangePartId(e.target.value)}
-              placeholder="uuid de repuesto"
-              className="mt-1 w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
-            />
-            <div className="mt-1 text-[11px] text-slate-500">
-              (Por ahora) filtra por UUID.
-            </div>
-          </div>
-
-          <div className="md:col-span-3">
-            <label className="block text-xs font-medium text-slate-700">
-              Campo
+              Ordenar por
             </label>
             <select
               value={sortKey}

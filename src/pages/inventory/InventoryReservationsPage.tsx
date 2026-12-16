@@ -91,7 +91,6 @@ export default function InventoryReservationsPage() {
               <InventoryFiltersDropdown
                 icon={Filter}
                 title="Filtros y acciones"
-                description="Busca OT aceptadas y selecciona la OT para gestionar reservas."
                 searchValue={query}
                 searchPlaceholder="ID, título, solicitante, estado..."
                 onSearchChange={setQuery}

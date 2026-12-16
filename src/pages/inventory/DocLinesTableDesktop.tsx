@@ -64,7 +64,7 @@ export default function DocLinesTableDesktop(props: Props) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="min-w-[1100px] w-full text-sm">
+      <table className="min-w-[820px] w-full text-sm">
         <thead>
           <tr className="bg-slate-50 border-b border-slate-200">
             <th className="w-[56px] px-3 py-3 text-left text-xs font-semibold text-slate-500">
@@ -72,20 +72,20 @@ export default function DocLinesTableDesktop(props: Props) {
             </th>
             <th
               className="px-3 py-3 text-left text-xs font-semibold text-slate-500"
-              style={{ minWidth: 240 }}
+              style={{ minWidth: 200 }}
             >
               Repuesto
             </th>
             <th
               className="px-3 py-3 text-left text-xs font-semibold text-slate-500"
-              style={{ width: 160, minWidth: 160 }}
+              style={{ width: 110, minWidth: 110 }}
             >
               Cantidad
             </th>
             {showFromBin ? (
               <th
                 className="px-3 py-3 text-left text-xs font-semibold text-slate-500"
-                style={{ minWidth: 200 }}
+                style={{ minWidth: 160 }}
               >
                 Ubicación origen
               </th>
@@ -93,20 +93,20 @@ export default function DocLinesTableDesktop(props: Props) {
             {showToBin ? (
               <th
                 className="px-3 py-3 text-left text-xs font-semibold text-slate-500"
-                style={{ minWidth: 200 }}
+                style={{ minWidth: 160 }}
               >
                 Ubicación destino
               </th>
             ) : null}
             <th
               className="px-3 py-3 text-left text-xs font-semibold text-slate-500"
-              style={{ width: 170, minWidth: 170 }}
+              style={{ width: 130, minWidth: 130 }}
             >
               Costo unitario
             </th>
             <th
               className="px-3 py-3 text-left text-xs font-semibold text-slate-500"
-              style={{ minWidth: 180 }}
+              style={{ minWidth: 130 }}
             >
               Notas
             </th>
@@ -223,7 +223,7 @@ export default function DocLinesTableDesktop(props: Props) {
                   placeholder="Auto"
                 />
                 <span className="mt-1.5 block text-[10px] text-slate-400">
-                  Vacío = auto
+                  Vacío: automático
                 </span>
               </td>
 

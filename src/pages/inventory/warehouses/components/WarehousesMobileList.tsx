@@ -108,7 +108,7 @@ export function WarehousesMobileList({
                     'inline-flex items-center h-9 px-3 rounded-md text-sm font-semibold',
                     !canManage
                       ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                      : 'bg-rose-600 hover:bg-rose-700 text-white'
+                      : 'border border-rose-200 bg-white text-rose-700 hover:bg-rose-50'
                   )}
                   disabled={!canManage}
                   onClick={() => onDelete(warehouse)}

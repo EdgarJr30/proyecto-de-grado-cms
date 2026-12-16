@@ -338,7 +338,6 @@ export default function WarehouseBinsPage() {
                 <InventoryFiltersDropdown
                   icon={Filter}
                   title="Filtros y acciones"
-                  description="Filtra ubicaciones por código, nombre y estado."
                   searchValue={query}
                   searchPlaceholder="Código o nombre de ubicación..."
                   onSearchChange={setQuery}
@@ -367,7 +366,7 @@ export default function WarehouseBinsPage() {
                       </button>
                       <span className="inline-flex items-center gap-2 text-[11px] font-semibold px-2 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                         <Boxes className="h-3.5 w-3.5 text-blue-700" />
-                        {filtered.length} items
+                        {filtered.length} en total
                       </span>
                       {selectedRows.length > 0 ? (
                         <span className="inline-flex items-center gap-2 text-[11px] font-semibold px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
@@ -394,6 +393,7 @@ export default function WarehouseBinsPage() {
                         <Plus className="h-4 w-4 mr-2" />
                         Nuevo
                       </button>
+                      {selectedRows.length > 0 ? (
                       <button
                         type="button"
                         onClick={() => void onBulkDelete()}
@@ -402,12 +402,13 @@ export default function WarehouseBinsPage() {
                           'inline-flex items-center h-9 px-3 rounded-md text-sm font-semibold',
                           !canWrite || loading || selectedRows.length === 0
                             ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                            : 'bg-rose-600 hover:bg-rose-700 text-white'
+                            : 'border border-rose-200 bg-white text-rose-700 hover:bg-rose-50'
                         )}
                       >
                         <Trash2 className="h-4 w-4 mr-2" />
                         Eliminar selección
                       </button>
+                      ) : null}
                     </>
                   }
                 >
@@ -432,7 +433,7 @@ export default function WarehouseBinsPage() {
                 </InventoryFiltersDropdown>
               </div>
 
-              <div className="px-5 py-3 border-b border-slate-100 bg-white">
+              <div className="empty:hidden px-5 py-3 border-b border-slate-100 bg-white">
                 <InventoryTopPagination
                   isLoading={loading}
                   canPrev={pagination.canPrev}
@@ -512,7 +513,7 @@ export default function WarehouseBinsPage() {
                               'inline-flex items-center h-9 px-3 rounded-md text-sm font-semibold',
                               !canWrite
                                 ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                                : 'bg-rose-600 hover:bg-rose-700 text-white'
+                                : 'border border-rose-200 bg-white text-rose-700 hover:bg-rose-50'
                             )}
                             disabled={!canWrite}
                             onClick={() => void onDelete(row)}
@@ -624,7 +625,7 @@ export default function WarehouseBinsPage() {
                                     'inline-flex items-center h-9 px-3 rounded-md text-sm font-semibold',
                                     !canWrite
                                       ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                                      : 'bg-rose-600 hover:bg-rose-700 text-white'
+                                      : 'border border-rose-200 bg-white text-rose-700 hover:bg-rose-50'
                                   )}
                                   disabled={!canWrite}
                                   onClick={() => void onDelete(row)}

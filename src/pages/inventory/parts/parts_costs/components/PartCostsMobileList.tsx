@@ -1,3 +1,4 @@
+import { formatDateInTimezone } from '../../../../../utils/formatDate';
 import type { VPartCostRow } from '../../../../../types/inventory';
 
 function cx(...classes: Array<string | false | null | undefined>) {
@@ -26,11 +27,11 @@ export function PartCostsMobileList({
   setSelectedRows: React.Dispatch<React.SetStateAction<VPartCostRow[]>>;
 }) {
   if (isLoading) {
-    return <div className="py-10 text-center text-slate-400">Cargando…</div>;
+    return <div className="py-10 text-center text-slate-400 md:hidden">Cargando…</div>;
   }
   if (rows.length === 0) {
     return (
-      <div className="py-10 text-center text-slate-400">Sin resultados.</div>
+      <div className="py-10 text-center text-slate-400 md:hidden">Sin resultados.</div>
     );
   }
 
@@ -48,9 +49,7 @@ export function PartCostsMobileList({
               selected && 'ring-2 ring-emerald-300/40'
             )}
           >
-            <div className="h-10 rounded-t-2xl border-b border-slate-200 bg-emerald-50/60" />
-
-            <div className="p-4 -mt-5">
+            <div className="p-4">
               <div className="flex items-start gap-3">
                 <input
                   type="checkbox"
@@ -86,38 +85,8 @@ export function PartCostsMobileList({
                     </span>
                   </div>
 
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-                      <div className="text-[11px] text-slate-500">
-                        ID de repuesto
-                      </div>
-                      <div className="mt-0.5 text-xs font-mono text-slate-800 break-all">
-                        {r.part_id}
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-                      <div className="text-[11px] text-slate-500">
-                        Actualizado
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-800">
-                        {new Date(r.updated_at).toLocaleString()}
-                      </div>
-                    </div>
-
-                    <div className="col-span-2 rounded-xl border border-slate-200 bg-white p-2">
-                      <div className="text-[11px] text-slate-500">
-                        ID de almacén
-                      </div>
-                      <div className="mt-0.5 text-xs font-mono text-slate-800 break-all">
-                        {r.warehouse_id}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-2 text-[11px] text-slate-400">
-                    Vista de costo promedio ponderado por almacén (solo
-                    lectura).
+                  <div className="mt-2 text-xs text-slate-500">
+                    Actualizado: {formatDateInTimezone(r.updated_at)}
                   </div>
                 </div>
               </div>
