@@ -808,7 +808,7 @@ export default function EditWorkOrdersModal({
 
             <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className={labelClass}>Email</label>
+            <label className={labelClass}>Correo</label>
             <input
               name="email"
               value={edited.email || ''}
@@ -1680,7 +1680,7 @@ export default function EditWorkOrdersModal({
       </AnimatedDialog>
 
       {/* Footer acciones */}
-      <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-6 border-t border-slate-200 bg-white/95 px-6 py-4 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+      <div className="sticky -bottom-6 z-10 -mx-6 -mb-6 mt-6 border-t border-slate-200 bg-white/95 px-6 py-4 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
             <Info className="mt-0.5 h-4 w-4 shrink-0" />
@@ -1714,7 +1714,7 @@ export default function EditWorkOrdersModal({
           <button
             type="button"
             onClick={() => setChatModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 cursor-pointer"
           >
             <MessageSquare className="h-4 w-4" />
             Chat interno

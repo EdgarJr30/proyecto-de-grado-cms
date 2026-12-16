@@ -8,7 +8,7 @@ export default function SpecialIncidentsManagementPage() {
   const [selectedLocation, setSelectedLocation] = useState('');
 
   return (
-    <div className="h-screen flex bg-gray-100">
+    <div className="h-screen flex bg-[var(--app-bg)]">
       <Sidebar />
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
         <div className="w-full">

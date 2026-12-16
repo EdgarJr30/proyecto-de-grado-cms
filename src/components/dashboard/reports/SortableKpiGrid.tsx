@@ -30,7 +30,7 @@ interface SortableKpiGridProps {
 export default function SortableKpiGrid({
   items,
   onOrderChange,
-  className = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3',
+  className = 'grid grid-cols-2 xl:grid-cols-4 gap-3',
   ariaLabel,
   animationSeed = 'default',
 }: SortableKpiGridProps) {

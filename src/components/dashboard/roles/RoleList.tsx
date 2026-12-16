@@ -3,7 +3,7 @@ import { supabase } from '../../../lib/supabaseClient';
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { Can } from '../../../rbac/PermissionsContext';
 import { syncPermissions } from '../../../rbac/syncPermissions';
-import { Plus, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Plus, RefreshCw, } from 'lucide-react';
 import { showToastError, showToastSuccess } from '../../../notifications';
 import AnimatedDialog from '../../ui/AnimatedDialog';
 import { MotionPulse, MotionSpin } from '../../ui/motionPrimitives';
@@ -57,10 +57,9 @@ export default function RoleList({ searchTerm = '', onOpenUsers }: Props) {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="h-6 w-6 text-indigo-600" aria-hidden />
-          <h1 className="text-2xl font-semibold tracking-tight">Roles</h1>
-        </div>
+        <p className="text-sm text-gray-600">
+          {roles.length === 1 ? '1 rol' : `${roles.length} roles`}
+        </p>
 
         <div className="flex flex-wrap items-center gap-2">
           <Can perm="rbac:manage_permissions">

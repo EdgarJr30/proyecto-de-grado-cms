@@ -1,10 +1,27 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@theme {
+  --font-sans: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  /* Un solo color primario: las clases indigo-* existentes usan el azul de la app. */
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-200: var(--color-blue-200);
+  --color-indigo-300: var(--color-blue-300);
+  --color-indigo-400: var(--color-blue-400);
+  --color-indigo-500: var(--color-blue-500);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-indigo-800: var(--color-blue-800);
+  --color-indigo-900: var(--color-blue-900);
+  --color-indigo-950: var(--color-blue-950);
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
     color-scheme: light;
-    --app-bg: #f3f4f6;
+    --app-bg: #f5f7fb;
     --app-surface: #ffffff;
     --app-surface-muted: #f8fafc;
     --app-surface-soft: #f1f5f9;
@@ -28,6 +45,15 @@
     --app-hover: #243449;
   }
 
+  /* Tailwind v4 usa currentColor por defecto: sin esto salen bordes negros. */
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--app-border);
+  }
+
   html,
   body,
   #root {
@@ -36,6 +62,10 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline-offset: 2px;
   }
 
   body {
@@ -214,7 +244,7 @@
   }
 
   .dark .bg-indigo-50 {
-    background-color: color-mix(in srgb, #4f46e5 16%, var(--app-surface) 84%);
+    background-color: color-mix(in srgb, #2563eb 16%, var(--app-surface) 84%);
   }
 
   .dark .bg-blue-50 {
@@ -306,7 +336,7 @@
 
   .dark .text-indigo-700,
   .dark .text-indigo-600 {
-    color: #a5b4fc;
+    color: #93c5fd;
   }
 
   .dark .text-blue-700,
@@ -351,6 +381,143 @@
     border-color: var(--app-border);
   }
 
+  /* Etiquetas de color en modo oscuro: fondo tenue, texto claro. */
+  .dark .bg-sky-50,
+  .dark .bg-sky-100 {
+    background-color: color-mix(in srgb, #0ea5e9 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-sky-600,
+  .dark .text-sky-900 {
+    color: #7dd3fc;
+  }
+
+  .dark .border-sky-200,
+  .dark .border-sky-300 {
+    border-color: color-mix(in srgb, #0ea5e9 42%, #334155 58%);
+  }
+
+  .dark .bg-teal-50,
+  .dark .bg-teal-100 {
+    background-color: color-mix(in srgb, #14b8a6 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-teal-700,
+  .dark .text-teal-800 {
+    color: #5eead4;
+  }
+
+  .dark .border-teal-200,
+  .dark .border-teal-300 {
+    border-color: color-mix(in srgb, #14b8a6 42%, #334155 58%);
+  }
+
+  .dark .bg-red-50,
+  .dark .bg-red-100 {
+    background-color: color-mix(in srgb, #ef4444 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-red-700,
+  .dark .text-red-800 {
+    color: #fca5a5;
+  }
+
+  .dark .border-red-200,
+  .dark .border-red-300 {
+    border-color: color-mix(in srgb, #ef4444 42%, #334155 58%);
+  }
+
+  .dark .bg-orange-50,
+  .dark .bg-orange-100 {
+    background-color: color-mix(in srgb, #f97316 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-orange-700,
+  .dark .text-orange-800 {
+    color: #fdba74;
+  }
+
+  .dark .border-orange-200,
+  .dark .border-orange-300 {
+    border-color: color-mix(in srgb, #f97316 42%, #334155 58%);
+  }
+
+  .dark .bg-yellow-50,
+  .dark .bg-yellow-100 {
+    background-color: color-mix(in srgb, #eab308 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-yellow-700,
+  .dark .text-yellow-800 {
+    color: #fde047;
+  }
+
+  .dark .border-yellow-200,
+  .dark .border-yellow-300 {
+    border-color: color-mix(in srgb, #eab308 42%, #334155 58%);
+  }
+
+  .dark .bg-violet-50,
+  .dark .bg-violet-100 {
+    background-color: color-mix(in srgb, #8b5cf6 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-violet-700,
+  .dark .text-violet-800 {
+    color: #c4b5fd;
+  }
+
+  .dark .border-violet-200,
+  .dark .border-violet-300 {
+    border-color: color-mix(in srgb, #8b5cf6 42%, #334155 58%);
+  }
+
+  .dark .bg-green-50,
+  .dark .bg-green-100 {
+    background-color: color-mix(in srgb, #22c55e 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-green-700,
+  .dark .text-green-800 {
+    color: #86efac;
+  }
+
+  .dark .border-green-200,
+  .dark .border-green-300 {
+    border-color: color-mix(in srgb, #22c55e 42%, #334155 58%);
+  }
+
+  .dark .bg-purple-50,
+  .dark .bg-purple-100 {
+    background-color: color-mix(in srgb, #a855f7 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-purple-700,
+  .dark .text-purple-800 {
+    color: #d8b4fe;
+  }
+
+  .dark .border-purple-200,
+  .dark .border-purple-300 {
+    border-color: color-mix(in srgb, #a855f7 42%, #334155 58%);
+  }
+
+  .dark .bg-fuchsia-50,
+  .dark .bg-fuchsia-100 {
+    background-color: color-mix(in srgb, #d946ef 16%, var(--app-surface) 84%);
+  }
+
+  .dark .text-fuchsia-700,
+  .dark .text-fuchsia-800 {
+    color: #f0abfc;
+  }
+
+  .dark .border-fuchsia-200,
+  .dark .border-fuchsia-300 {
+    border-color: color-mix(in srgb, #d946ef 42%, #334155 58%);
+  }
+
+  .dark .border-gray-300\/80,
   .dark .border-gray-300,
   .dark .border-slate-300 {
     border-color: #475569;
@@ -358,7 +525,7 @@
 
   .dark .border-indigo-200,
   .dark .border-indigo-300 {
-    border-color: color-mix(in srgb, #6366f1 46%, #334155 54%);
+    border-color: color-mix(in srgb, #3b82f6 46%, #334155 54%);
   }
 
   .dark .border-blue-200,
@@ -387,6 +554,10 @@
   }
 
   .dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+  .dark .divide-gray-100 > *,
+  .dark .divide-gray-200 > *,
+  .dark .divide-slate-100 > *,
+  .dark .divide-slate-200 > *,
   .dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
     border-color: var(--app-border);
   }
@@ -417,7 +588,7 @@
   }
 
   .dark .hover\:bg-indigo-50:hover {
-    background-color: color-mix(in srgb, #4f46e5 24%, var(--app-surface) 76%);
+    background-color: color-mix(in srgb, #2563eb 24%, var(--app-surface) 76%);
   }
 
   .dark .hover\:bg-blue-50:hover {

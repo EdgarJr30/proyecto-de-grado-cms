@@ -17,7 +17,7 @@ import {
   type Collaborator,
 } from '../services/collaboratorService';
 import { showToastError, showToastSuccess } from '../notifications';
-import { formatDateInTimezone } from '../utils/formatDate';
+import { formatDateInTimezone, formatDay } from '../utils/formatDate';
 
 function formatDateTime(value: string | null | undefined) {
   if (!value) return 'N/A';
@@ -233,7 +233,7 @@ export default function TicketDetailsPage() {
                     Fecha límite
                   </p>
                   <p className="font-medium text-slate-900 dark:text-slate-100">
-                    {ticket.deadline_date || 'Sin definir'}
+                    {formatDay(ticket.deadline_date) || 'Sin definir'}
                   </p>
                 </div>
                 <div>

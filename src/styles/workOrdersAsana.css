@@ -1,5 +1,5 @@
 .wo-asana {
-  --wo-bg: #f3f5fb;
+  --wo-bg: var(--app-bg);
   --wo-surface: #ffffff;
   --wo-surface-soft: #f8f9fc;
   --wo-surface-muted: #eef2f8;
@@ -14,11 +14,6 @@
     0 8px 18px rgba(15, 23, 42, 0.08),
     0 1px 3px rgba(15, 23, 42, 0.08);
   color: var(--wo-text);
-  font-family:
-    'Manrope',
-    'Nunito Sans',
-    'Segoe UI',
-    sans-serif;
   background: var(--wo-bg);
 }
 
@@ -92,7 +87,7 @@
 }
 
 .wo-asana .wo-content {
-  background: #eef2f8;
+  background: transparent;
 }
 
 .wo-asana .wo-board-layout {
@@ -289,7 +284,7 @@
 }
 
 :root.dark .wo-asana {
-  --wo-bg: #0b1220;
+  --wo-bg: var(--app-bg);
   --wo-surface: #141922;
   --wo-surface-soft: #171f2c;
   --wo-surface-muted: #111827;
@@ -320,7 +315,7 @@
 }
 
 :root.dark .wo-asana .wo-content {
-  background: #0d1522;
+  background: transparent;
 }
 
 :root.dark .wo-asana .wo-board-column {

@@ -3,7 +3,7 @@ import Sidebar from '../../components/layout/Sidebar';
 
 export default function AssetsHomePage() {
   return (
-    <div className="h-screen flex bg-gray-100">
+    <div className="h-screen flex bg-[var(--app-bg)]">
       <Sidebar />
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
         <header className="px-4 md:px-6 lg:px-8 pb-0 pt-4 md:pt-6">

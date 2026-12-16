@@ -14,8 +14,6 @@ import {
   Eye,
   FileText,
   Grid2X2,
-  MapPin,
-  MoreVertical,
   Pencil,
   Play,
   Plus,
@@ -98,6 +96,36 @@ function formatDateOnly(value: string | null | undefined) {
     month: '2-digit',
     day: '2-digit',
   });
+}
+
+/** La carga del levantamiento deja el área al final de la descripción: "… Área: Piso 5". */
+function assetArea(asset: AssetView): string | null {
+  return asset.description?.match(/Área:\s*(.+)$/)?.[1]?.trim() || null;
+}
+
+function AssetThumb({ asset, className }: { asset: AssetView; className?: string }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <span
+      className={cx(
+        'inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 text-slate-400',
+        className
+      )}
+    >
+      {asset.image_url && !failed ? (
+        <img
+          src={asset.image_url}
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <Wrench className="h-5 w-5" />
+      )}
+    </span>
+  );
 }
 
 function statusLabel(value: AssetStatus) {
@@ -273,7 +301,7 @@ export default function AssetsBoard() {
 
       if (result.status === 'skipped_lock') {
         showToastError(
-          'El scheduler preventivo ya está en ejecución. Intenta nuevamente en unos segundos.'
+          'El mantenimiento preventivo ya está en ejecución. Intenta nuevamente en unos segundos.'
         );
         return;
       }
@@ -292,7 +320,7 @@ export default function AssetsBoard() {
       showToastError(
         err instanceof Error
           ? err.message
-          : 'No se pudo ejecutar el scheduler preventivo.'
+          : 'No se pudo ejecutar el mantenimiento preventivo.'
       );
     } finally {
       setIsRunningScheduler(false);
@@ -356,6 +384,8 @@ export default function AssetsBoard() {
       const haystack = [
         asset.code,
         asset.name,
+        asset.manufacturer ?? '',
+        asset.description ?? '',
         asset.model ?? '',
         asset.serial_number ?? '',
         asset.asset_tag ?? '',
@@ -534,6 +564,12 @@ export default function AssetsBoard() {
     locationFilter !== 'ALL' ||
     preventiveFilter !== 'ALL';
 
+  // Con el panel de detalle a la vista basta seleccionar; en pantallas chicas se abre la ficha.
+  const openAsset = (asset: AssetView) => {
+    setSelectedAssetId(asset.id);
+    if (!window.matchMedia('(min-width: 1280px)').matches) setModal('edit');
+  };
+
   const clearFilters = () => {
     setSearch('');
     setStatusFilter('ALL');
@@ -542,29 +578,25 @@ export default function AssetsBoard() {
   };
 
   return (
-    <div className="h-full max-h-full max-w-full overflow-y-auto overflow-x-hidden bg-[#f7f9fc] px-4 py-6 text-slate-900 md:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
+    <div className="h-full max-h-full max-w-full overflow-y-auto overflow-x-hidden px-4 py-6 text-slate-900 md:px-6 lg:px-8 dark:text-slate-100">
       {error ? (
         <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
           {error}
         </div>
       ) : null}
 
-      <header className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+      <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <h1 className="text-3xl font-bold tracking-normal text-slate-950 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-950 dark:text-white">
             Activos fijos
           </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Gestione el inventario de activos físicos y su mantenimiento
-            preventivo.
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setModal('create')}
-            className="inline-flex h-12 items-center gap-2 rounded-lg bg-blue-600 px-6 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             <Plus className="h-5 w-5" />
             Nuevo activo
@@ -575,7 +607,7 @@ export default function AssetsBoard() {
             onClick={() => void handleRunPreventiveScheduler()}
             disabled={isRunningScheduler}
             className={cx(
-              'inline-flex h-12 items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800',
+              'inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800',
               isRunningScheduler && 'cursor-not-allowed opacity-60'
             )}
             title="Ejecuta ahora la generación automática de OT preventivas"
@@ -589,23 +621,23 @@ export default function AssetsBoard() {
           <button
             type="button"
             onClick={() => void reload()}
-            className="inline-flex h-12 items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
           >
             <RefreshCw className="h-4 w-4" />
-            Actualizar
+            <span className="sr-only xl:not-sr-only">Actualizar</span>
           </button>
         </div>
       </header>
 
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white px-5 py-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))_auto]">
-          <FieldShell label="Búsqueda">
+      <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-[1.6fr_repeat(3,minmax(0,1fr))_auto]">
+          <FieldShell label="Búsqueda" className="col-span-2 lg:col-span-1">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" />
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Código, nombre, serie, categoría o ubicación"
+                placeholder="Nombre, código, marca, serie o área"
                 className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:ring-blue-500/20"
               />
             </div>
@@ -642,7 +674,7 @@ export default function AssetsBoard() {
             </select>
           </FieldShell>
 
-          <FieldShell label="Mantenimiento preventivo">
+          <FieldShell label="Preventivo">
             <select
               value={preventiveFilter}
               onChange={(event) =>
@@ -661,92 +693,129 @@ export default function AssetsBoard() {
           <div className="flex items-end">
             <button
               type="button"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 lg:w-auto dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+              disabled={!showEmptyByFilters}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 disabled:opacity-40 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 lg:w-auto dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
               onClick={clearFilters}
             >
               <SlidersHorizontal className="h-4 w-4" />
-              Limpiar filtros
+              Limpiar
             </button>
           </div>
         </div>
       </section>
 
-      <section className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7">
+      <section className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
         <MetricCard
-          icon={<Grid2X2 className="h-7 w-7" />}
+          icon={<Grid2X2 className="h-4 w-4" />}
           label="Total"
           value={kpis.total}
           tone="blue"
         />
         <MetricCard
-          icon={<CheckCircle2 className="h-7 w-7" />}
+          icon={<CheckCircle2 className="h-4 w-4" />}
           label="Operativos"
           value={kpis.operational}
           tone="emerald"
         />
         <MetricCard
-          icon={<Wrench className="h-7 w-7" />}
+          icon={<Wrench className="h-4 w-4" />}
           label="En mantenimiento"
           value={kpis.inMaintenance}
           tone="amber"
         />
         <MetricCard
-          icon={<AlertTriangle className="h-7 w-7" />}
+          icon={<AlertTriangle className="h-4 w-4" />}
           label="Fuera de servicio"
           value={kpis.outOfService}
           tone="rose"
         />
         <MetricCard
-          icon={<CalendarDays className="h-7 w-7" />}
+          icon={<CalendarDays className="h-4 w-4" />}
           label="Con plan preventivo"
           value={kpis.preventiveActive}
           tone="blue"
         />
         <MetricCard
-          icon={<Clock3 className="h-7 w-7" />}
+          icon={<Clock3 className="h-4 w-4" />}
           label="Vence ≤ 30 días"
           value={kpis.due30}
           tone="orange"
         />
         <MetricCard
-          icon={<CalendarX2 className="h-7 w-7" />}
+          icon={<CalendarX2 className="h-4 w-4" />}
           label="Vencidos"
           value={kpis.overdue}
           tone="rose"
         />
       </section>
 
-      <section className="mt-5 grid min-w-0 max-w-full grid-cols-1 items-start gap-5 overflow-hidden min-[1500px]:grid-cols-[minmax(0,1fr)_minmax(300px,340px)]">
-        <div className="flex h-[36rem] max-h-[36rem] w-full min-w-0 max-w-none flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section className="mt-5 grid min-w-0 max-w-full grid-cols-1 items-start gap-5 overflow-hidden xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="flex w-full min-w-0 max-w-none flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex min-h-14 items-center border-b border-slate-200 px-5 dark:border-slate-800">
             <h2 className="text-base font-bold text-slate-950 dark:text-white">
               Lista de activos ({filteredAssets.length})
             </h2>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto">
-            <table className="min-w-[720px] w-full table-fixed text-left text-sm">
+          <ul className="divide-y divide-slate-100 md:hidden dark:divide-slate-800">
+            {pagedAssets.map((asset) => (
+              <li key={toId(asset.id)}>
+                <button
+                  type="button"
+                  onClick={() => openAsset(asset)}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-slate-50"
+                >
+                  <AssetThumb asset={asset} className="h-14 w-14" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-slate-950 dark:text-white">
+                      {asset.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs text-slate-500">
+                      {asset.code} · {assetArea(asset) ?? asset.location_name}
+                    </span>
+                    <span className="mt-1.5 block">
+                      <StatusPill status={asset.status} />
+                    </span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+                </button>
+              </li>
+            ))}
+            {pagedAssets.length === 0 ? (
+              <li className="px-6 py-12 text-center text-sm text-slate-500">
+                {isLoading
+                  ? 'Cargando activos...'
+                  : showEmptyByFilters
+                    ? 'No hay activos que cumplan los filtros actuales.'
+                    : 'No hay activos registrados.'}
+              </li>
+            ) : null}
+          </ul>
+
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full min-w-[680px] table-fixed table-fixed text-left text-sm">
               <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
                 <tr>
-                  <th className="w-24 px-4 py-4">Código</th>
-                  <th className="w-[22%] px-4 py-4">Activo</th>
-                  <th className="w-[18%] px-4 py-4">Ubicación</th>
-                  <th className="w-[15%] px-4 py-4">Estado</th>
-                  <th className="w-[24%] px-4 py-4">Preventivo</th>
-                  <th className="w-[15%] px-4 py-4">Criticidad</th>
-                  <th className="w-12 px-3 py-4 text-right"> </th>
+                  <th className="px-4 py-3">Activo</th>
+                  <th className="w-[28%] px-4 py-3">Ubicación</th>
+                  <th className="w-32 px-4 py-3">Estado</th>
+                  <th className="w-36 px-4 py-3">Preventivo</th>
+                  <th className="hidden w-32 px-4 py-3 2xl:table-cell">Criticidad</th>
+                  <th className="w-14 px-3 py-3">
+                    <span className="sr-only">Acciones</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-16 text-center text-slate-500">
+                    <td colSpan={6} className="px-6 py-16 text-center text-slate-500">
                       Cargando activos...
                     </td>
                   </tr>
                 ) : filteredAssets.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-16 text-center text-slate-500">
+                    <td colSpan={6} className="px-6 py-16 text-center text-slate-500">
                       {showEmptyByFilters
                         ? 'No hay activos que cumplan los filtros actuales.'
                         : 'No hay activos registrados.'}
@@ -760,37 +829,42 @@ export default function AssetsBoard() {
                     return (
                       <tr
                         key={toId(asset.id)}
-                        onClick={() => {
-                          setSelectedAssetId(asset.id);
-                          setModal('edit');
-                        }}
+                        onClick={() => openAsset(asset)}
                         className={cx(
                           'group cursor-pointer transition hover:bg-blue-50/50 dark:hover:bg-blue-950/20',
                           selected &&
                             'bg-blue-50/70 shadow-[inset_4px_0_0_#2563eb] dark:bg-blue-950/30'
                         )}
                       >
-                        <td className="whitespace-nowrap px-4 py-5 align-middle font-bold text-slate-900 dark:text-slate-100">
-                          {asset.code}
-                        </td>
-                        <td className="px-4 py-5 align-middle">
-                          <div className="truncate font-bold text-slate-950 dark:text-white">
-                            {asset.name}
+                        <td className="px-4 py-3 align-middle">
+                          <div className="flex items-center gap-3">
+                            <AssetThumb asset={asset} className="h-11 w-11" />
+                            <div className="min-w-0">
+                              <div className="truncate font-bold text-slate-950 dark:text-white">
+                                {asset.name}
+                              </div>
+                              <div className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+                                {[asset.code, asset.manufacturer, asset.category_name]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </div>
+                            </div>
                           </div>
-                          <div className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">
-                            {asset.category_name ?? 'Sin categoría'}
+                        </td>
+                        <td className="px-4 py-3 align-middle text-slate-700 dark:text-slate-300">
+                          <div className="line-clamp-2">
+                            {assetArea(asset) ?? asset.location_name ?? '—'}
                           </div>
+                          {assetArea(asset) ? (
+                            <div className="mt-0.5 truncate text-xs text-slate-500">
+                              {asset.location_name}
+                            </div>
+                          ) : null}
                         </td>
-                        <td className="px-4 py-5 align-middle text-slate-700 dark:text-slate-300">
-                          <span className="inline-flex max-w-full items-center gap-1.5">
-                            <MapPin className="h-4 w-4 text-slate-500" />
-                            <span className="truncate">{asset.location_name ?? '—'}</span>
-                          </span>
-                        </td>
-                        <td className="px-4 py-5 align-middle">
+                        <td className="px-4 py-3 align-middle">
                           <StatusPill status={asset.status} />
                         </td>
-                        <td className="px-4 py-5 align-middle">
+                        <td className="px-4 py-3 align-middle">
                           <div className="flex flex-col gap-1.5">
                             <span
                               className={cx(
@@ -808,10 +882,10 @@ export default function AssetsBoard() {
                             ) : null}
                           </div>
                         </td>
-                        <td className="px-4 py-5 align-middle">
+                        <td className="hidden px-4 py-3 align-middle 2xl:table-cell">
                           <CriticalityPill value={asset.criticality ?? 3} />
                         </td>
-                        <td className="px-3 py-5 text-right align-middle">
+                        <td className="px-3 py-3 text-right align-middle">
                           <button
                             type="button"
                             className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-white hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
@@ -823,7 +897,7 @@ export default function AssetsBoard() {
                             aria-label={`Editar ${asset.code}`}
                             title="Editar"
                           >
-                            <MoreVertical className="h-5 w-5" />
+                            <Pencil className="h-4 w-4" />
                           </button>
                         </td>
                       </tr>
@@ -876,7 +950,7 @@ export default function AssetsBoard() {
           </div>
         </div>
 
-        <div className="w-full min-w-0 min-[1500px]:max-w-[340px]">
+        <div className="w-full min-w-0 hidden xl:block">
           <AssetDetailPanel
             asset={selectedAsset}
             tickets={assetTickets}
@@ -923,16 +997,18 @@ export default function AssetsBoard() {
 function FieldShell({
   label,
   children,
+  className,
 }: {
   label: string;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <label className="block">
-      <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+    <label className={cx('block', className)}>
+      <span className="text-xs font-semibold text-slate-600 dark:text-slate-100">
         {label}
       </span>
-      <div className="mt-2">{children}</div>
+      <div className="mt-1.5">{children}</div>
     </label>
   );
 }
@@ -983,23 +1059,34 @@ function MetricCard({
   const current = toneMap[tone];
 
   return (
-    <article className="flex min-h-24 items-center gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <article
+      className={cx(
+        // En el teléfono los contadores en cero solo alejan la lista.
+        value === 0 ? 'hidden sm:flex' : 'flex',
+        'flex-col justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900'
+      )}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-xs font-semibold leading-4 text-slate-600 dark:text-slate-400">
+          {label}
+        </span>
+        <span
+          className={cx(
+            'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+            current.frame,
+            current.icon
+          )}
+        >
+          {icon}
+        </span>
+      </div>
       <div
         className={cx(
-          'flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl',
-          current.frame,
-          current.icon
+          'text-2xl font-bold leading-none tabular-nums',
+          value === 0 ? 'text-slate-400' : current.value
         )}
       >
-        {icon}
-      </div>
-      <div className="min-w-0">
-        <div className="truncate text-sm font-semibold text-slate-600 dark:text-slate-400">
-          {label}
-        </div>
-        <div className={cx('mt-1 text-2xl font-bold leading-none', current.value)}>
-          {value}
-        </div>
+        {value}
       </div>
     </article>
   );
@@ -1036,7 +1123,7 @@ function AssetDetailPanel({
 }) {
   if (!asset) {
     return (
-      <aside className="min-w-0 flex h-[36rem] max-h-[36rem] items-center justify-center rounded-xl border border-slate-200 bg-white px-8 text-center text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <aside className="min-w-0 flex min-h-64 items-center justify-center rounded-xl border border-slate-200 bg-white px-8 text-center text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
         Selecciona un activo para ver su detalle operativo.
       </aside>
     );
@@ -1045,22 +1132,21 @@ function AssetDetailPanel({
   const preventive = preventiveState(asset);
 
   return (
-    <aside className="min-w-0 flex h-[36rem] max-h-[36rem] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <aside className="min-w-0 flex min-h-64 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="border-b border-slate-200 px-5 py-4 dark:border-slate-800">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h2 className="truncate text-xl font-bold text-slate-950 dark:text-white">
-              {asset.code} · {asset.name}
+            <h2 className="text-lg font-bold leading-6 text-slate-950 dark:text-white">
+              {asset.name}
             </h2>
-            <p className="mt-1 truncate text-sm text-slate-500 dark:text-slate-400">
-              {asset.category_name ?? 'Sin categoría'} ·{' '}
-              {asset.location_name ?? 'Sin ubicación'}
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              {asset.code} · {assetArea(asset) ?? asset.location_name ?? 'Sin ubicación'}
             </p>
           </div>
           <button
             type="button"
             onClick={onEdit}
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
           >
             <Pencil className="h-4 w-4" />
             Editar
@@ -1068,7 +1154,22 @@ function AssetDetailPanel({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
+      <div className="px-5 py-5">
+        {asset.image_url ? (
+          <a
+            href={asset.image_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Ver foto completa"
+            className="mb-5 block"
+          >
+            <AssetThumb
+              key={toId(asset.id)}
+              asset={asset}
+              className="h-48 w-full rounded-xl"
+            />
+          </a>
+        ) : null}
         <section>
           <SectionTitle icon={<Grid2X2 className="h-4 w-4" />}>
             Resumen técnico
@@ -1079,9 +1180,10 @@ function AssetDetailPanel({
               label="Criticidad"
               value={<CriticalityPill value={asset.criticality ?? 3} />}
             />
+            <RowLabel label="Marca" value={asset.manufacturer ?? '—'} />
             <RowLabel label="Modelo" value={asset.model ?? '—'} />
             <RowLabel label="No. serie" value={asset.serial_number ?? '—'} />
-            <RowLabel label="Asset tag" value={asset.asset_tag ?? '—'} />
+            <RowLabel label="Etiqueta" value={asset.asset_tag ?? '—'} />
             <RowLabel label="Garantía" value={formatDateOnly(asset.warranty_end_date)} />
           </div>
         </section>
@@ -1136,7 +1238,7 @@ function AssetDetailPanel({
         <section>
           <div className="flex items-center justify-between gap-3">
             <SectionTitle icon={<FileText className="h-4 w-4" />}>
-              Manuales técnicos
+              Fotos y manuales
             </SectionTitle>
             <span className="shrink-0 text-xs font-semibold text-slate-500 dark:text-slate-400">
               {manuals.length}
@@ -1145,7 +1247,7 @@ function AssetDetailPanel({
 
           {manuals.length === 0 ? (
             <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-              Sin manuales cargados. Agrégalos desde el botón Editar.
+              Sin archivos cargados. Agrégalos desde el botón Editar.
             </p>
           ) : (
             <div className="mt-3 space-y-2">

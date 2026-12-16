@@ -35,7 +35,7 @@ export default function Footer({
         <p
           className={`text-center ${compact ? 'leading-tight text-[10px] whitespace-nowrap' : ''}`}
         >
-          © {year} {societyName}. All rights reserved.
+          © {year} {societyName}. Todos los derechos reservados.
         </p>
 
         <div className="flex justify-center">

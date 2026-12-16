@@ -19,7 +19,7 @@ export default function AppRouterContent() {
           <ScreenLoader
             fullScreen
             title="Cargando vista"
-            hint="Aplicando transicion y montando modulos..."
+            hint="Un momento, por favor."
           />
         }
       >

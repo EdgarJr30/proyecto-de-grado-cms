@@ -1,3 +1,4 @@
+import { formatDay } from '../../../utils/formatDate';
 import {
   useEffect,
   useMemo,
@@ -138,7 +139,7 @@ export default function WorkOrdersColumn({
       onDragEnter={handleDragOverColumn}
       onDragLeave={handleDragLeaveColumn}
       onDrop={handleDropOnColumn}
-      className={`wo-board-column rounded-xl border border-gray-200 bg-gray-100/70 p-2.5 flex-[0_0_280px] w-[280px] min-w-[280px] max-w-[280px] flex flex-col h-full min-h-[420px] overflow-hidden transition-colors ${
+      className={`wo-board-column rounded-xl border border-gray-200 bg-gray-100/70 p-2.5 flex-[1_0_260px] min-w-[260px] max-w-[440px] flex flex-col h-full min-h-[420px] overflow-hidden transition-colors ${
         isDragOver ? 'ring-2 ring-indigo-300 bg-indigo-50/60' : ''
       }`}
       initial={
@@ -176,7 +177,7 @@ export default function WorkOrdersColumn({
 
       <div
         ref={columnBodyRef}
-        className="wo-board-column-body flex flex-col gap-1.5 overflow-y-auto overflow-x-hidden max-h-[80vh] flex-1 min-h-[200px] pr-0.5"
+        className="wo-board-column-body flex flex-col gap-1.5 overflow-y-auto overflow-x-hidden flex-1 min-h-[200px] pr-0.5"
         onDragOver={handleDragOverColumn}
         onDragEnter={handleDragOverColumn}
         onDragLeave={handleDragLeaveColumn}
@@ -249,7 +250,7 @@ export default function WorkOrdersColumn({
                       if (Date.now() < suppressClickUntilRef.current) return;
                       onOpenModal(ticket);
                     }}
-                    className={`wo-ticket-card bg-white border border-gray-200 rounded-lg p-2.5 shadow-sm hover:shadow-md transition cursor-pointer min-w-0 ${
+                    className={`wo-ticket-card bg-white border border-gray-200 rounded-lg p-3 shadow-sm hover:shadow-md transition cursor-pointer min-w-0 ${
                       canDragDrop
                         ? 'cursor-grab active:cursor-grabbing'
                         : 'wo-ticket-card--drag-disabled'
@@ -276,18 +277,18 @@ export default function WorkOrdersColumn({
                       })()}
 
                     <div className="flex items-start justify-between gap-2 mb-0.5 min-w-0">
-                      <h4 className="wo-ticket-title font-semibold text-[14px] truncate break-words max-w-full">
+                      <h4 className="wo-ticket-title font-semibold text-sm line-clamp-2 break-words max-w-full">
                         {ticket.title}
                       </h4>
                     </div>
 
-                    <p className="wo-ticket-desc text-[11px] line-clamp-2 break-words mb-1.5">
+                    <p className="wo-ticket-desc text-xs line-clamp-2 break-words mb-1.5">
                       {ticket.description || 'Sin descripción'}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-1 mb-1.5">
                       {ticket.is_urgent && (
-                        <span className="flex items-center gap-1 text-[10px] font-medium bg-red-100 text-red-700 px-1.5 py-0.5 rounded">
+                        <span className="flex items-center gap-1 text-[11px] font-medium bg-red-100 text-red-700 px-1.5 py-0.5 rounded">
                           <svg
                             className="w-3 h-3"
                             fill="none"
@@ -306,26 +307,28 @@ export default function WorkOrdersColumn({
                       )}
 
                       <span
-                        className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${getPriorityStyles(
+                        className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border ${getPriorityStyles(
                           ticket.priority
                         )}`}
                       >
                         {capitalize(ticket.priority)}
                       </span>
 
+                      {status === 'Archivadas' && (
                       <span
-                        className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${getStatusStyles(
+                        className={`text-[11px] font-semibold px-1.5 py-0.5 rounded border ${getStatusStyles(
                           ticket.status
                         )}`}
                       >
                         {ticket.status}
                       </span>
+                      )}
                     </div>
 
-                    <div className="wo-ticket-meta text-[10px] space-y-0.5 min-w-0">
+                    <div className="wo-ticket-meta text-[11px] space-y-0.5 min-w-0">
                       <div className="flex items-center gap-1">
                         <svg
-                          className="w-2.5 h-2.5 shrink-0"
+                          className="w-3 h-3 shrink-0"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -338,7 +341,7 @@ export default function WorkOrdersColumn({
                           />
                         </svg>
                         <span className="truncate break-words">
-                          Solicitante: {ticket.requester}
+                          {ticket.requester}
                         </span>
                       </div>
 
@@ -349,7 +352,7 @@ export default function WorkOrdersColumn({
                           viewBox="0 0 24 24"
                           strokeWidth="1.5"
                           stroke="currentColor"
-                          className="w-2.5 h-2.5 shrink-0"
+                          className="w-3 h-3 shrink-0"
                         >
                           <path
                             strokeLinecap="round"
@@ -363,7 +366,6 @@ export default function WorkOrdersColumn({
                           />
                         </svg>
                         <span className="truncate break-words">
-                          Ubicación:{' '}
                           {ticket.location_name?.trim() ||
                             getLocationLabel(ticket.location_id, 'Sin ubicación')}
                         </span>
@@ -371,7 +373,7 @@ export default function WorkOrdersColumn({
 
                       <div className="flex items-center gap-1">
                         <svg
-                          className="w-2.5 h-2.5 shrink-0"
+                          className="w-3 h-3 shrink-0"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -384,16 +386,12 @@ export default function WorkOrdersColumn({
                           />
                         </svg>
                         <span className="truncate">
-                          Fecha:{' '}
-                          {ticket.incident_date
-                            ? ticket.incident_date
-                            : 'No especificada'}
+                          {formatDay(ticket.incident_date) || 'Sin fecha'}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-1">
-                        <strong className="text-[10px] shrink-0">ID:</strong>
-                        <span className="truncate">{ticket.id}</span>
+                        <span className="truncate">Orden #{ticket.id}</span>
                         {getSpecialIncidentAdornment?.(ticket)}
                       </div>
                     </div>

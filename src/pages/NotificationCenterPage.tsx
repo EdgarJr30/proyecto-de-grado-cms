@@ -588,7 +588,7 @@ export default function NotificationCenterPage() {
   ]);
 
   return (
-    <div className="h-screen flex bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="h-screen flex bg-[var(--app-bg)] text-slate-900 dark:text-slate-100">
       <main className="flex-1 min-w-0 flex flex-col h-[100dvh] overflow-hidden">
         <section className="flex-1 min-h-0 overflow-auto bg-slate-100/60 pt-4 md:pt-6 dark:bg-slate-950">
           <div className="px-4 md:px-6 lg:px-8 pb-6">

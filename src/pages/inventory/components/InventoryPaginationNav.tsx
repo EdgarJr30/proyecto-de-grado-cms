@@ -29,6 +29,8 @@ export function InventoryTopPagination({
   const prevDisabled = Boolean(isLoading) || !canPrev;
   const nextDisabled = Boolean(isLoading) || !canNext;
 
+  if (!canPrev && !canNext) return null;
+
   return (
     <div className={cx('flex items-center justify-end gap-2', className)}>
       <button
@@ -95,7 +97,7 @@ export function InventoryBottomPagination({
         <span className="font-medium text-slate-900">{totalCount}</span>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className={cx('items-center gap-2', totalPages > 1 ? 'flex' : 'hidden')}>
         <button
           type="button"
           className={navButtonClass(prevDisabled)}

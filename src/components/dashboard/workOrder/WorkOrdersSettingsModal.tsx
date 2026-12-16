@@ -71,10 +71,10 @@ export default function WorkOrdersSettingsModal({ open, onClose }: Props) {
               Ordenes de trabajo
             </p>
             <h2 className="text-2xl font-semibold text-slate-900">
-              Limite de tecnicos por OT
+              Límite de técnicos por OT
             </h2>
             <p className="text-sm text-slate-500">
-              Define cuantos tecnicos secundarios se pueden asignar ademas del
+              Define cuántos técnicos secundarios se pueden asignar además del
               tecnico principal.
             </p>
           </div>
@@ -110,7 +110,7 @@ export default function WorkOrdersSettingsModal({ open, onClose }: Props) {
               htmlFor="max-secondary-assignees"
               className="block text-sm font-medium text-slate-800"
             >
-              Maximo de tecnicos secundarios por orden
+              Máximo de técnicos secundarios por orden
             </label>
 
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">

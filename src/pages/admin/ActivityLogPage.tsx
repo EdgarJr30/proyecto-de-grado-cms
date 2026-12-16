@@ -4,7 +4,7 @@ import ActivityLogPanel from '../../components/dashboard/admin/activity-log/Acti
 
 export default function ActivityLogPage() {
   return (
-    <div className="h-screen flex bg-[#f4f6fb] text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="h-screen flex bg-[var(--app-bg)] text-slate-900 dark:text-slate-100">
       <Sidebar />
 
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1 min-w-0">

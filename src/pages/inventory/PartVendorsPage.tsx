@@ -221,7 +221,7 @@ function PartVendorsContent({ embedded }: Props) {
 
     // standalone page
     return (
-      <div className="h-screen flex bg-gray-100">
+      <div className="h-screen flex bg-[var(--app-bg)]">
         <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
           <div className="p-6">
             <div className="rounded-2xl border bg-white p-6 text-sm text-gray-700">
@@ -564,7 +564,7 @@ export default function PartVendorsPage(props: Props) {
   if (props.embedded) return <PartVendorsContent embedded />;
 
   return (
-    <div className="h-screen flex bg-gray-100">
+    <div className="h-screen flex bg-[var(--app-bg)]">
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
         <section className="px-4 md:px-6 lg:px-8 py-6 overflow-auto flex-1 min-h-0">
           <PartVendorsContent />

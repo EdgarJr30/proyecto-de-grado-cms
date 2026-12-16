@@ -197,7 +197,7 @@ export default function WorkOrdersPage() {
                 ? 'bg-indigo-50 border-indigo-300 text-indigo-700'
                 : 'bg-transparent border-transparent text-gray-600 hover:bg-gray-50'
             }`}
-          title="Vista Board"
+          title="Vista de tablero"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -207,7 +207,7 @@ export default function WorkOrdersPage() {
           >
             <path d="M3 3h6v6H3V3zm8 0h6v6h-6V3zM3 11h6v6H3v-6zm8 6v-6h6v6h-6z" />
           </svg>
-          Board
+          <span className="sr-only sm:not-sr-only">Tablero</span>
         </button>
 
         <button
@@ -229,55 +229,28 @@ export default function WorkOrdersPage() {
           >
             <path d="M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z" />
           </svg>
-          Lista
+          <span className="sr-only sm:not-sr-only">Lista</span>
         </button>
       </div>
 
-      <div className="wo-group-switch inline-flex items-center gap-1 rounded-xl border border-gray-300/80 bg-white/85 px-1.5 py-1 shadow-sm">
-        <button
-          type="button"
-          onClick={() => setGroupMode('manual')}
-          className={`wo-view-btn inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-sm font-medium cursor-pointer ${
-            groupMode === 'manual'
-              ? 'bg-indigo-50 border-indigo-300 text-indigo-700'
-              : 'bg-transparent border-transparent text-gray-600 hover:bg-gray-50'
-          }`}
-          title="Organización manual"
-        >
-          Manual
-        </button>
-        <button
-          type="button"
-          onClick={() => setGroupMode('dateAsc')}
-          className={`wo-view-btn inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-sm font-medium cursor-pointer ${
-            groupMode === 'dateAsc'
-              ? 'bg-indigo-50 border-indigo-300 text-indigo-700'
-              : 'bg-transparent border-transparent text-gray-600 hover:bg-gray-50'
-          }`}
-          title="Agrupar por fecha ascendente"
-        >
-          Fecha ↑
-        </button>
-        <button
-          type="button"
-          onClick={() => setGroupMode('dateDesc')}
-          className={`wo-view-btn inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-sm font-medium cursor-pointer ${
-            groupMode === 'dateDesc'
-              ? 'bg-indigo-50 border-indigo-300 text-indigo-700'
-              : 'bg-transparent border-transparent text-gray-600 hover:bg-gray-50'
-          }`}
-          title="Agrupar por fecha descendente"
-        >
-          Fecha ↓
-        </button>
-      </div>
+      <select
+        aria-label="Ordenar órdenes"
+        value={groupMode}
+        onChange={(event) => setGroupMode(event.target.value as GroupMode)}
+        className="h-10 rounded-xl border border-gray-300/80 bg-white/85 text-sm font-medium text-gray-700 shadow-sm"
+      >
+        <option value="manual">Orden manual</option>
+        <option value="dateDesc">Más recientes</option>
+        <option value="dateAsc">Más antiguas</option>
+      </select>
 
       {canManageWorkOrderSettings && (
         <button
           type="button"
           onClick={() => setSettingsModalOpen(true)}
-          className="wo-view-btn inline-flex items-center gap-2 rounded-xl border border-gray-300/80 bg-white/85 px-3 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 cursor-pointer"
-          title="Configurar limite de tecnicos por orden"
+          className="wo-view-btn inline-flex items-center justify-center rounded-xl border border-gray-300/80 bg-white/85 h-10 w-10 text-gray-700 shadow-sm hover:bg-gray-50 cursor-pointer"
+          title="Configurar límite de técnicos por orden"
+          aria-label="Configurar límite de técnicos por orden"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -293,7 +266,6 @@ export default function WorkOrdersPage() {
               d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Zm7.4-3.5a7.4 7.4 0 0 0-.08-1l2.02-1.58-2-3.46-2.45.72a7.87 7.87 0 0 0-1.73-1L14.8 2h-4l-.36 2.68c-.62.24-1.2.58-1.73 1l-2.45-.72-2 3.46L6.28 11c-.05.33-.08.66-.08 1s.03.67.08 1l-2.02 1.58 2 3.46 2.45-.72c.53.42 1.11.76 1.73 1L10.8 22h4l.36-2.68c.62-.24 1.2-.58 1.73-1l2.45.72 2-3.46L19.32 13c.05-.33.08-.66.08-1Z"
             />
           </svg>
-          Configurar tecnicos
         </button>
       )}
 
@@ -312,16 +284,7 @@ export default function WorkOrdersPage() {
               : 'Mostrar columna de archivadas'
           }
         >
-          Archivadas
-          <span
-            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] ${
-              showArchivedColumn
-                ? 'bg-white/20 text-white'
-                : 'bg-slate-100 text-slate-700'
-            }`}
-          >
-            {showArchivedColumn ? 'ON' : 'OFF'}
-          </span>
+          {showArchivedColumn ? 'Ocultar archivadas' : 'Ver archivadas'}
         </button>
       )}
     </div>
@@ -348,7 +311,7 @@ export default function WorkOrdersPage() {
   }
 
   return (
-    <div className="wo-asana h-screen flex bg-[#f3f4f8] dark:bg-slate-950">
+    <div className="wo-asana h-screen flex bg-[var(--app-bg)]">
       <Sidebar />
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
         <motion.div

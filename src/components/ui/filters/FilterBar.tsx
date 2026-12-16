@@ -375,7 +375,7 @@ export default function FilterBar<T extends string>({
 
         {showFilters && (
           <motion.div
-            className="mb-1 flex items-center gap-2 overflow-x-auto pb-1"
+            className="flex flex-wrap items-center gap-2"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             transition={
@@ -402,28 +402,32 @@ export default function FilterBar<T extends string>({
               >
                 <path d="M5.25 7.5L10 12.25 14.75 7.5H5.25z" />
               </svg>
-              {isOpen ? 'Ocultar filtros' : 'Mostrar filtros'}
-              <span className="ml-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-700">
+              {isOpen ? 'Ocultar filtros' : 'Filtros'}
+              {activeCount > 0 && (
+              <span className="ml-1 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">
                 {activeCount}
               </span>
+              )}
             </button>
 
+            {moduleActions && <div className="order-last w-full min-w-0 sm:order-none sm:w-auto">{moduleActions}</div>}
             <div className="ml-auto flex shrink-0 items-center gap-2">
-              {moduleActions && <div className="shrink-0">{moduleActions}</div>}
               <ExportTicketsCsvAdapter
                 filters={values as Record<T, unknown>}
                 exportMerge={exportMerge}
                 pillBtnClassName={pillBtn}
                 baseFilename={baseFilename ?? schema.id}
               />
-              <button
-                type="button"
-                onClick={apply}
-                className={primaryBtn}
-                title="Aplicar filtros"
-              >
-                Aplicar
-              </button>
+              {isOpen && (
+                <button
+                  type="button"
+                  onClick={apply}
+                  className={primaryBtn}
+                  title="Aplicar filtros"
+                >
+                  Aplicar
+                </button>
+              )}
             </div>
           </motion.div>
         )}
@@ -537,14 +541,14 @@ export default function FilterBar<T extends string>({
                 onClick={reset}
                 className={pillBtn} // ⬅️ quitamos 'md:hidden'
               >
-                Reset
+                Limpiar
               </button>
               <button
                 type="button"
                 onClick={askAndSaveView}
                 className={pillBtn} // ⬅️ quitamos 'md:hidden'
               >
-                Guardar Vista
+                Guardar vista
               </button>
             </motion.div>
 

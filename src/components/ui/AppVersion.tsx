@@ -13,16 +13,14 @@ const AppVersion: React.FC<AppVersionProps> = ({
 }) => {
   const normalizedEnv = env.toUpperCase();
   const isQA = normalizedEnv === 'QA';
-  const isProd = normalizedEnv === 'PROD';
 
   return (
     <div
       className={`text-xs text-gray-400 px-3 py-1 border-gray-800 ${className}`}
     >
       <span>
-        Versión {version} -{' '}
-        {isQA && <span className="text-yellow-400 ml-1">QA</span>}
-        {isProd && <span className="text-green-400 ml-1">Prod</span>}
+        Versión {version}
+        {isQA && <span className="ml-1 font-semibold text-amber-500">QA</span>}
       </span>
     </div>
   );

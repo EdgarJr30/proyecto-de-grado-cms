@@ -793,7 +793,7 @@ export default function UsersTable({
                       Apellido
                     </th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                      Email
+                      Correo
                     </th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
                       Ubicación
@@ -973,7 +973,7 @@ export default function UsersTable({
       </div>
 
       {/* Paginación */}
-      {!isSearching && (
+      {!isSearching && count > PAGE_SIZE && (
         <div className="people-pagination mt-3 flex justify-end gap-2">
           <button
             onClick={() => setPage((p) => Math.max(0, p - 1))}
@@ -987,7 +987,7 @@ export default function UsersTable({
               setPage((p) => (p + 1 < Math.ceil(count / PAGE_SIZE) ? p + 1 : p))
             }
             disabled={page + 1 >= Math.ceil(count / PAGE_SIZE)}
-            className="px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-indigo-500 disabled:hover:bg-indigo-600"
+            className="px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-gray-100 disabled:hover:bg-white"
           >
             Siguiente
           </button>
@@ -1028,7 +1028,7 @@ export default function UsersTable({
                   <div className="text-gray-900">{detail.last_name ?? '—'}</div>
                 </div>
                 <div>
-                  <div className="text-gray-500">Email</div>
+                  <div className="text-gray-500">Correo</div>
                   <div className="text-gray-900">{detail.email}</div>
                 </div>
                 <div>
@@ -1139,7 +1139,7 @@ export default function UsersTable({
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
-                    Email
+                    Correo
                   </label>
                   <input
                     type="email"

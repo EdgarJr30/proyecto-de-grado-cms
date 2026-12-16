@@ -360,7 +360,7 @@ export default function ToolsPage() {
 
   if (!canRead) {
     return (
-      <div className="h-screen flex bg-slate-50 text-slate-900">
+      <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
         <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
           <div className="p-6">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
@@ -373,7 +373,7 @@ export default function ToolsPage() {
   }
 
   return (
-    <div className="h-screen flex bg-slate-50 text-slate-900">
+    <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
       <main className="flex-1 min-w-0 flex flex-col h-[100dvh] overflow-hidden">
         <section className="flex-1 min-h-0 overflow-auto bg-slate-100/60">
           <div className="px-4 py-6 md:px-6 lg:px-8">
@@ -705,7 +705,7 @@ export default function ToolsPage() {
                     }
                   />
                 </Field>
-                <Field label="Asset tag / QR">
+                <Field label="Etiqueta / QR">
                   <input
                     className={INPUT_CLASS}
                     value={form.asset_tag}

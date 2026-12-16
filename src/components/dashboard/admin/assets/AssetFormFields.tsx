@@ -702,7 +702,7 @@ export default function AssetFormFields<T extends AssetFormShape>({
 
       {/* asset_tag */}
       <div>
-        <label className="text-sm font-medium text-gray-700">Asset tag</label>
+        <label className="text-sm font-medium text-gray-700">Etiqueta</label>
         <input
           value={form.asset_tag ?? ''}
           onChange={(e) => {

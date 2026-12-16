@@ -236,7 +236,7 @@ export default function PartsPage() {
 
   if (!canRead) {
     return (
-      <div className="h-screen flex bg-slate-50 text-slate-900">
+      <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
         <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
           <div className="p-6">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
@@ -249,7 +249,7 @@ export default function PartsPage() {
   }
 
   return (
-    <div className="h-screen flex bg-slate-50 text-slate-900">
+    <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
       <main className="flex-1 min-w-0 flex flex-col h-[100dvh] overflow-hidden">
         <section className="flex-1 min-h-0 overflow-auto">
           <div className="px-4 md:px-6 lg:px-8 py-6">
@@ -320,13 +320,6 @@ export default function PartsPage() {
                 onNext={pagination.goNext}
               />
 
-              <div className="px-5 py-4 border-t border-slate-100 bg-white">
-                <div className="text-xs text-slate-500">
-                  Tip: el código del repuesto se normaliza a{' '}
-                  <span className="font-mono">UPPERCASE</span>. Usa filtros para
-                  encontrar rápido por código/nombre/categoría.
-                </div>
-              </div>
             </div>
           </div>
         </section>

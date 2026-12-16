@@ -1,5 +1,5 @@
 .wr-asana {
-  --wr-bg: #f3f5fb;
+  --wr-bg: var(--app-bg);
   --wr-surface: #ffffff;
   --wr-surface-soft: #f7f9fd;
   --wr-border: #d9e2ef;
@@ -12,11 +12,6 @@
     0 8px 18px rgba(15, 23, 42, 0.08),
     0 1px 3px rgba(15, 23, 42, 0.08);
   color: var(--wr-text);
-  font-family:
-    'Manrope',
-    'Nunito Sans',
-    'Segoe UI',
-    sans-serif;
   background: var(--wr-bg);
 }
 
@@ -119,7 +114,7 @@
 }
 
 :root.dark .wr-asana {
-  --wr-bg: #0b1220;
+  --wr-bg: var(--app-bg);
   --wr-surface: #0f172a;
   --wr-surface-soft: #152238;
   --wr-border: #314259;

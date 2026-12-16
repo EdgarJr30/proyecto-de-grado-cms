@@ -431,7 +431,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                         </div>
                       </div>
 
-                      <div className="mt-0.5 text-base font-semibold text-gray-900 wrap-anywhere line-clamp-1">
+                      <div className="mt-0.5 text-base font-semibold text-gray-900 wrap-anywhere line-clamp-2">
                         {t.title}
                       </div>
                       <div className="text-sm text-gray-500 wrap-anywhere line-clamp-2">
@@ -445,7 +445,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                         </label>
                         <select
                           className={
-                            'mt-1 w-full rounded border-gray-300 text-sm' +
+                            'mt-1 w-full rounded-lg border border-gray-300 bg-white text-sm' +
                             (!canFullWR
                               ? ' opacity-50 cursor-not-allowed bg-gray-100'
                               : '')
@@ -485,7 +485,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                         <StatusChip value={t.status ?? 'Nueva'} />
                       </div>
                       <div className="mt-3 text-xs text-gray-500">
-                        {formatDateInTimezone(t.created_at)}
+                        {formatDateInTimezone(t.created_at).slice(0, 16)}
                       </div>
                     </div>
                     {cover ? (
@@ -544,7 +544,18 @@ export default function WorkRequestsBoard({ filters }: Props) {
         <div className="hidden md:block h-full min-h-0 overflow-auto">
           <div className="inline-block min-w-full align-middle">
             <div className="wr-table-shell overflow-auto rounded-2xl ring-1 ring-gray-200 bg-white shadow-sm">
-              <table className="wr-table min-w-full table-fixed border-separate border-spacing-0">
+              <table className="wr-table w-full min-w-[1020px] table-fixed border-separate border-spacing-0">
+                <colgroup>
+                  <col className="w-12" />
+                  <col className="w-16" />
+                  <col />
+                  <col className="w-40" />
+                  <col className="w-24" />
+                  <col className="w-24" />
+                  <col className="w-40" />
+                  <col className="w-28" />
+                  <col className="w-28" />
+                </colgroup>
                 <thead className="wr-table-head bg-white sticky top-0 z-10">
                   <tr>
                     <th className="px-6 w-12">
@@ -581,12 +592,6 @@ export default function WorkRequestsBoard({ filters }: Props) {
                       Prioridad
                     </th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                      Estado
-                    </th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                      Ubicación
-                    </th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
                       Adjuntos
                     </th>
                     <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
@@ -604,7 +609,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                   {isLoading ? (
                     <tr>
                       <td
-                        colSpan={11}
+                        colSpan={9}
                         className="py-10 text-center text-gray-400"
                       >
                         Cargando…
@@ -613,7 +618,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                   ) : ticketsToShow.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={11}
+                        colSpan={9}
                         className="py-10 text-center text-gray-400"
                       >
                         No hay tickets pendientes.
@@ -711,24 +716,21 @@ export default function WorkRequestsBoard({ filters }: Props) {
                           </td>
 
                           <td className="px-4 py-3 border-b border-gray-100">
-                            <div className="text-sm font-medium text-gray-900 wrap-anywhere line-clamp-1">
+                            <div className="text-sm font-medium text-gray-900 break-words line-clamp-2">
                               {t.title}
                             </div>
-                            <div className="text-sm text-gray-500 wrap-anywhere line-clamp-1">
+                            <div className="text-sm text-gray-500 break-words line-clamp-1">
                               {t.description}
                             </div>
                           </td>
-                          <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700 whitespace-nowrap">
-                            {t.requester}
+                          <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700">
+                            <div className="line-clamp-1">{t.requester}</div>
+                            <div className="line-clamp-2 text-xs text-gray-500">
+                              {renderLocation(t)}
+                            </div>
                           </td>
                           <td className="px-4 py-3 border-b border-gray-100 whitespace-nowrap">
                             <PriorityChip value={t.priority ?? 'Media'} />
-                          </td>
-                          <td className="px-4 py-3 border-b border-gray-100 whitespace-nowrap">
-                            <StatusChip value={t.status ?? 'Nueva'} />
-                          </td>
-                          <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700 whitespace-nowrap">
-                            {renderLocation(t)}
                           </td>
                           <td className="px-4 py-3 border-b border-gray-100 whitespace-nowrap">
                             {firstAsset ? (
@@ -782,8 +784,8 @@ export default function WorkRequestsBoard({ filters }: Props) {
                               ))}
                             </select>
                           </td>
-                          <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700 whitespace-nowrap">
-                            {formatDateInTimezone(t.created_at)}
+                          <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700">
+                            {formatDateInTimezone(t.created_at).slice(0, 16)}
                           </td>
                           <td
                             className="px-4 py-3 border-b border-gray-100 whitespace-nowrap"
@@ -792,7 +794,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                             <div className="flex items-center gap-3">
                               <button
                                 className={
-                                  'text-emerald-600 hover:text-emerald-500 cursor-pointer' +
+                                  'rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-100 cursor-pointer' +
                                   (!canFullWR || !assigneeValue
                                     ? ' opacity-40 cursor-not-allowed'
                                     : '')
@@ -807,20 +809,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
                                 }
                                 onClick={() => handleAcceptOne(Number(t.id))}
                               >
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  strokeWidth="1.5"
-                                  stroke="currentColor"
-                                  className="size-6"
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 0 1 9 9v.375M10.125 2.25A3.375 3.375 0 0 1 13.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 0 1 3.375 3.375M9 15l2.25 2.25L15 12"
-                                  />
-                                </svg>
+                                Aceptar
                               </button>
                             </div>
                           </td>
@@ -836,6 +825,7 @@ export default function WorkRequestsBoard({ filters }: Props) {
       </div>
 
       {/* Paginación */}
+      {totalCount > PAGE_SIZE && (
       <div className="wr-pagination mt-3 flex justify-end gap-2">
         <button
           onClick={() => setPage((p) => Math.max(0, p - 1))}
@@ -851,11 +841,12 @@ export default function WorkRequestsBoard({ filters }: Props) {
             )
           }
           disabled={page + 1 >= Math.ceil(totalCount / PAGE_SIZE)}
-          className="px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-indigo-500 disabled:hover:bg-indigo-600"
+          className="px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-gray-100 disabled:hover:bg-white"
         >
           Siguiente
         </button>
       </div>
+      )}
 
       {/* Modal (componente externo) */}
       {detailTicket && (

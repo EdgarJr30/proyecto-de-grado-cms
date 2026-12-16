@@ -378,7 +378,7 @@ export default function ReorderPoliciesPage() {
 
   if (!canRead) {
     return (
-      <div className="h-screen flex bg-slate-50 text-slate-900">
+      <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
         <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
           <div className="p-6">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
@@ -391,7 +391,7 @@ export default function ReorderPoliciesPage() {
   }
 
   return (
-    <div className="h-screen flex bg-slate-50 text-slate-900">
+    <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
       <main className="flex-1 min-w-0 flex flex-col h-[100dvh] overflow-hidden">
         <section className="flex-1 min-h-0 overflow-auto">
           <div className="px-4 md:px-6 lg:px-8 py-6">

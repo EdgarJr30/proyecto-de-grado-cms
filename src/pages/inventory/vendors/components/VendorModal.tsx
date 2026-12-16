@@ -117,7 +117,7 @@ export function VendorModal({
                     </label>
 
                     <label className="text-sm">
-                      <span className="font-semibold text-slate-700">Email</span>
+                      <span className="font-semibold text-slate-700">Correo</span>
                       <input
                         value={form.email ?? ''}
                         onChange={(event) =>

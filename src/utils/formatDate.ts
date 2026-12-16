@@ -38,6 +38,11 @@ export const formatDateInTimezone = (
   return format(zoned, "dd/MM/yyyy HH:mm:ss", { timeZone: tz });
 };
 
+/** Muestra una fecha sin hora ('yyyy-MM-dd') como 'dd/MM/yyyy', sin convertir zona horaria. */
+export function formatDay(value?: string | null): string {
+  return value ? value.slice(0, 10).split("-").reverse().join("/") : "";
+}
+
 export function getTodayISODate(): string {
   const today = new Date();
   const yyyy = today.getFullYear();

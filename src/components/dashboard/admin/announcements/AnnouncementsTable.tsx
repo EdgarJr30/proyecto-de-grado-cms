@@ -896,7 +896,7 @@ export default function AnnouncementsTable({ searchTerm }: Props) {
           </button>
           <button
             onClick={() => setPage((p) => p + 1)}
-            className="px-4 py-2 rounded bg-indigo-600 text-white font-medium disabled:opacity-40 cursor-pointer hover:bg-indigo-500"
+            className="px-4 py-2 rounded bg-gray-200 text-gray-700 font-medium disabled:opacity-40 cursor-pointer hover:bg-gray-300"
           >
             Siguiente
           </button>

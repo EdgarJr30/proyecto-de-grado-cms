@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/formatDate';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { usePermissions } from '../../rbac/PermissionsContext';
@@ -1215,29 +1216,12 @@ export default function ReportsDashboard() {
 
   return (
     <div className="space-y-4 text-slate-900 dark:text-slate-100">
-      <motion.section
-        className="rounded-3xl border bg-gradient-to-r from-blue-700 via-sky-700 to-teal-700 p-5 text-white shadow-sm"
-        {...revealProps(0.02)}
-      >
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-blue-100">CMMS Intelligence</p>
-            <h1 className="mt-2 text-2xl md:text-3xl font-bold">Centro de Reportes</h1>
-            <p className="mt-2 max-w-3xl text-sm md:text-base text-blue-100/95">
-              Panel integral para gerencia y operación: órdenes de trabajo, activos, inventario,
-              y control administrativo con filtros globales.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-xs md:text-sm">
-            <div className="text-blue-100">Rango activo</div>
-            <div className="mt-1 font-semibold text-white">{PRESET_LABELS[datePreset]}</div>
-            <div className="mt-1 text-blue-100">
-              {fromDate} {'->'} {toDate}
-            </div>
-          </div>
-        </div>
-      </motion.section>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Informes</h1>
+        <p className="text-sm text-slate-500">
+          {PRESET_LABELS[datePreset]}: {formatDay(fromDate)} – {formatDay(toDate)}
+        </p>
+      </header>
 
       <motion.section
         className="rounded-2xl border bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900"
@@ -1249,7 +1233,7 @@ export default function ReportsDashboard() {
               Filtros globales
             </h2>
             <p className="mt-1 text-xs text-gray-500 md:hidden dark:text-slate-400">
-              Rango: {fromDate} {'->'} {toDate} · Ubicación:{' '}
+              Rango: {formatDay(fromDate)} – {formatDay(toDate)} · Ubicación:{' '}
               {locationId
                 ? (() => {
                     const selected = locations.find((loc) => loc.id === locationId);
@@ -1274,7 +1258,7 @@ export default function ReportsDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-400">
-                Preset de fecha
+                Período
               </label>
               <select
                 value={datePreset}
@@ -1355,7 +1339,7 @@ export default function ReportsDashboard() {
             disabled={resettingLayout || resettingAllLayouts}
             className="w-full sm:w-auto rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Refrescar {activeTabLabel}
+            Actualizar
           </button>
           <button
             type="button"
@@ -1363,7 +1347,7 @@ export default function ReportsDashboard() {
               void resetActiveTabLayout();
             }}
             disabled={resettingLayout || resettingAllLayouts}
-            className="w-full sm:w-auto rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="hidden sm:inline-flex rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             {resettingLayout ? 'Restaurando...' : 'Orden por defecto'}
           </button>
@@ -1373,9 +1357,9 @@ export default function ReportsDashboard() {
               void resetAllLayouts();
             }}
             disabled={resettingLayout || resettingAllLayouts}
-            className="w-full sm:w-auto rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25"
+            className="hidden sm:inline-flex rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25"
           >
-            {resettingAllLayouts ? 'Reseteando todo...' : 'Resetear todo'}
+            {resettingAllLayouts ? 'Restableciendo...' : 'Restablecer todo'}
           </button>
         </div>
       </motion.section>
@@ -1389,11 +1373,11 @@ export default function ReportsDashboard() {
       </motion.div>
 
       <motion.section
-        className="rounded-2xl border border-dashed bg-blue-50/60 px-3 py-2 text-xs text-blue-700 dark:border-blue-500/40 dark:bg-blue-500/15 dark:text-blue-200"
+        className="hidden sm:block rounded-2xl border border-dashed bg-blue-50/60 px-3 py-2 text-xs text-blue-700 dark:border-blue-500/40 dark:bg-blue-500/15 dark:text-blue-200"
         {...revealProps(0.15)}
       >
         Arrastra y suelta los KPI y bloques de reportes para reordenarlos. El orden se guarda automáticamente en tu usuario.
-        Puedes usar "Orden por defecto" para la pestaña actual o "Resetear todo" para restaurar todas las vistas.
+        Puedes usar "Orden por defecto" para la pestaña actual o "Restablecer todo" para restaurar todas las vistas.
         {layoutError ? (
           <div className="mt-1 text-amber-700 dark:text-amber-300">
             {layoutError}
@@ -1504,7 +1488,7 @@ export default function ReportsDashboard() {
           {assetsState.data ? (
             <>
               <SortableKpiGrid
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3"
+                className="grid grid-cols-2 xl:grid-cols-5 gap-3"
                 items={sortBySavedOrder(assetsKpis, kpiOrderByTab.assets).map((kpi) => ({
                   id: kpi.id,
                   content: <KpiTile label={kpi.label} value={kpi.value} tone={kpi.tone} />,
@@ -1548,7 +1532,7 @@ export default function ReportsDashboard() {
           {partsState.data ? (
             <>
               <SortableKpiGrid
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3"
+                className="grid grid-cols-2 xl:grid-cols-5 gap-3"
                 items={sortBySavedOrder(partsKpis, kpiOrderByTab.parts).map((kpi) => ({
                   id: kpi.id,
                   content: <KpiTile label={kpi.label} value={kpi.value} tone={kpi.tone} />,
@@ -1590,7 +1574,7 @@ export default function ReportsDashboard() {
           {adminState.data ? (
             <>
               <SortableKpiGrid
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3"
+                className="grid grid-cols-2 xl:grid-cols-5 gap-3"
                 items={sortBySavedOrder(adminKpis, kpiOrderByTab.admin).map((kpi) => ({
                   id: kpi.id,
                   content: <KpiTile label={kpi.label} value={kpi.value} tone={kpi.tone} />,

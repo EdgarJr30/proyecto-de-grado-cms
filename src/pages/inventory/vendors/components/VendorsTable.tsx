@@ -46,7 +46,7 @@ export function VendorsTable({
               />
             </th>
             <th className="text-left font-semibold text-slate-600 px-5 py-3">Nombre</th>
-            <th className="text-left font-semibold text-slate-600 px-5 py-3">Email</th>
+            <th className="text-left font-semibold text-slate-600 px-5 py-3">Correo</th>
             <th className="text-left font-semibold text-slate-600 px-5 py-3">Teléfono</th>
             <th className="text-left font-semibold text-slate-600 px-5 py-3">Estado</th>
             <th className="text-right font-semibold text-slate-600 px-5 py-3">Acciones</th>

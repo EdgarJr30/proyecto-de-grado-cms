@@ -9,7 +9,7 @@ import {
 } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import { MotionPulse } from '../ui/motionPrimitives';
-import DefaultSidebarLogo from '../../assets/logo.png';
+import BrandMark from '../ui/BrandMark';
 import { signOut } from '../../utils/auth';
 import { useAuth } from '../../context/AuthContext';
 import { useUser } from '../../context/UserContext';
@@ -19,8 +19,6 @@ import { useBranding } from '../../context/BrandingContext';
 import Footer from '../ui/Footer';
 import { useHasPersistentSidebar } from './SidebarLayoutContext';
 
-const SIDEBAR_FONT_FAMILY =
-  "'Manrope', 'Nunito Sans', 'Segoe UI', sans-serif";
 const SIDEBAR_COLLAPSED_STORAGE_KEY = 'app:sidebar-desktop-collapsed:v1';
 const MOBILE_SIDEBAR_WIDTH_PX = 240;
 const SWIPE_THRESHOLD_PX = 56;
@@ -101,7 +99,7 @@ function SidebarContent() {
   const { loading } = useAuth();
   const { profile } = useUser();
   const { has, ready } = usePermissions();
-  const { logoSrc } = useBranding();
+  const { logoSrc, societyName } = useBranding();
 
   const location_id = useLocation();
   const navigate = useNavigate();
@@ -199,9 +197,6 @@ function SidebarContent() {
     sidebarX,
   ]);
 
-  // Si ya hay cache, esto viene instantáneo. Si no, caerá en default.
-  const finalLogoSrc = logoSrc ?? DefaultSidebarLogo;
-
   // Menú por permisos (any-of)
   const visibleMenu = useMemo(
     () => APP_ROUTES.filter((r) => r.showInSidebar && has(r.allowPerms)),
@@ -230,23 +225,6 @@ function SidebarContent() {
     .join('')
     .toUpperCase() || 'U';
 
-  const menuContainerVariants = {
-    hidden: {},
-    visible: prefersReducedMotion
-      ? {}
-      : {
-          transition: {
-            staggerChildren: 0.025,
-            delayChildren: 0.03,
-          },
-        },
-  };
-
-  const menuItemVariants = {
-    hidden: prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -6 },
-    visible: { opacity: 1, x: 0 },
-  };
-
   const shouldCloseBySwipe = (info: PanInfo) => {
     return (
       info.offset.x <= -SWIPE_THRESHOLD_PX ||
@@ -274,7 +252,6 @@ function SidebarContent() {
   if (loading || !ready) {
     return (
       <aside
-        style={{ fontFamily: SIDEBAR_FONT_FAMILY }}
         className={`fixed top-0 left-0 w-60 bg-gray-900 text-gray-200 flex flex-col h-[100dvh] transition-[width] duration-300 ${
           isDesktopCollapsed ? 'md:w-20' : 'md:w-60'
         }`}
@@ -314,13 +291,13 @@ function SidebarContent() {
       {/* Sidebar */}
       <motion.aside
         style={{
-          fontFamily: SIDEBAR_FONT_FAMILY,
           x: isMobileViewport ? sidebarX : undefined,
         }}
         className={`
-          fixed top-[var(--app-topbar-height)] left-0 w-60 bg-gray-900 text-gray-200 shadow-xl flex flex-col z-50
+          fixed top-[var(--app-topbar-height)] left-0 w-60 bg-gray-900 text-gray-200 flex flex-col z-50
           h-[calc(100dvh-var(--app-topbar-height))] md:top-0 md:translate-x-0 md:static md:flex md:h-[100dvh]
           ${isMobileViewport && isDraggingSidebar ? 'pointer-events-none' : ''}
+          ${isOpen ? 'shadow-xl' : ''}
           ${isDesktopCollapsed ? 'md:w-20' : 'md:w-60'}
         `}
         drag={isMobileViewport && isOpen ? 'x' : false}
@@ -339,15 +316,9 @@ function SidebarContent() {
             isDesktopCollapsed ? 'px-2 md:justify-center' : 'px-4 md:justify-between'
           }`}
         >
-          {logoSrc ? (
-            <img
-              src={finalLogoSrc}
-              alt="Logo"
-              className={isDesktopCollapsed ? 'h-8 w-8 object-contain' : 'h-7 w-auto'}
-            />
-          ) : (
-            <MotionPulse className="h-7 w-32 rounded bg-gray-800" />
-          )}
+          <span className={isDesktopCollapsed ? 'md:hidden' : 'min-w-0'}>
+            <BrandMark logoSrc={logoSrc} name={societyName} onDark />
+          </span>
 
           <button
             type="button"
@@ -363,20 +334,19 @@ function SidebarContent() {
         </div>
 
         {/* Menú */}
-        <motion.nav
-          className={`flex flex-col gap-1 flex-1 py-3 ${
+        <nav
+          aria-label="Menú principal"
+          className={`flex flex-col gap-1 flex-1 min-h-0 overflow-y-auto py-3 ${
             isDesktopCollapsed ? 'px-1.5' : 'px-2'
           }`}
-          variants={menuContainerVariants}
-          initial={prefersReducedMotion ? false : 'hidden'}
-          animate={prefersReducedMotion ? undefined : 'visible'}
         >
           {visibleMenu.map((item) => {
             const isActive = isMenuRouteActive(item.path, location_id.pathname);
 
             return (
-              <motion.div key={item.path} variants={menuItemVariants}>
+              <div key={item.path}>
                 <Link
+                  aria-current={isActive ? 'page' : undefined}
                   to={item.path}
                   onClick={() => setIsOpen(false)}
                   className={`group relative flex items-center rounded-md transition text-sm font-medium leading-5
@@ -403,7 +373,7 @@ function SidebarContent() {
                     </span>
                   ) : null}
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
           {visibleMenu.length === 0 && (
@@ -411,7 +381,7 @@ function SidebarContent() {
               No tienes menús disponibles.
             </div>
           )}
-        </motion.nav>
+        </nav>
 
         {/* User card */}
         <div
@@ -444,8 +414,8 @@ function SidebarContent() {
         {/* Logout */}
         <button
           onClick={handleLogout}
-          className={`group relative w-full flex items-center px-2.5 py-1.5 text-xs text-red-500 hover:bg-gray-800 transition font-medium
-                     focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2
+          className={`group relative w-full flex items-center px-2.5 py-1.5 text-xs text-gray-400 hover:bg-gray-800 hover:text-rose-300 transition font-medium
+                     focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
                      focus-visible:ring-offset-gray-900 cursor-pointer ${
                        isDesktopCollapsed ? 'md:justify-center md:px-2' : 'gap-1.5'
                      }`}

@@ -352,7 +352,7 @@ export default function UserEditModal({
 
             <div>
               <label className="block text-sm font-medium text-gray-700">
-                Email
+                Correo
               </label>
               <input
                 type="email"

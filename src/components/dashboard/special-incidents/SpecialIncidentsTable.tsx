@@ -666,7 +666,7 @@ export default function SpecialIncidentsTable({ searchTerm }: Props) {
       </div>
 
       {/* Paginación (solo cuando NO hay búsqueda) */}
-      {!isSearching && (
+      {!isSearching && count > PAGE_SIZE && (
         <div className="flex justify-end gap-2 mt-4">
           <button
             onClick={() => setPage((p) => Math.max(0, p - 1))}

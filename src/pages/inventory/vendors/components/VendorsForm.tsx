@@ -50,7 +50,7 @@ export function VendorsForm({
           </div>
 
           <div>
-            <label className="text-sm font-medium text-slate-700">Email</label>
+            <label className="text-sm font-medium text-slate-700">Correo</label>
             <input
               value={form.email ?? ''}
               disabled={isReadOnly}

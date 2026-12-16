@@ -40,7 +40,6 @@ const INVENTORY_TOP_BAR_ROUTES: TopBarMetaRoute[] = [
       { label: 'Inicio', to: '/inicio' },
       { label: 'Inventario' },
     ],
-    badges: ['14 módulos'],
   },
   {
     path: '/inventory/parts',

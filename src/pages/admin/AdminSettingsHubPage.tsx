@@ -11,7 +11,6 @@ import {
   Search,
   Settings,
   ShieldCheck,
-  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -96,7 +95,7 @@ function SettingsModulePicker({
     <label className="flex w-full max-w-[28rem] items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm dark:border-slate-600/60 dark:bg-slate-950/30 dark:text-slate-300 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
       <span className="shrink-0 text-slate-500 dark:text-slate-400">Módulo</span>
       <span className="relative min-w-0 flex-1">
-        <span className="pointer-events-none absolute left-2 top-1/2 z-10 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-teal-50 text-teal-600 ring-1 ring-teal-200/70 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-400/10">
+        <span className="pointer-events-none absolute left-2 top-1/2 z-10 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
           <ActiveIcon className="h-4 w-4" />
         </span>
         <select
@@ -254,7 +253,6 @@ export default function AdminSettingsHubPage() {
   const searchable = SEARCHABLE_TABS.has(tab);
   const searchPlaceholder =
     SEARCH_PLACEHOLDERS[tab] ?? 'Buscar elementos del submódulo';
-  const enabledCount = modules.filter((module) => module.enabled).length;
   const availableModules = useMemo(
     () => modules.filter((module) => module.enabled),
     [modules]
@@ -294,62 +292,47 @@ export default function AdminSettingsHubPage() {
         };
 
   return (
-    <div className="h-screen flex bg-[#f4f6fb] text-slate-900 dark:bg-[#061224] dark:text-slate-100">
+    <div className="h-screen flex bg-[var(--app-bg)] text-slate-900 dark:text-slate-100">
       <Sidebar />
 
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1 min-w-0">
-        <motion.header
-          className="px-4 md:px-6 lg:px-8 pt-4 md:pt-6 pb-0"
-          {...revealProps(0.04)}
-        >
-          <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-blue-50/70 p-5 shadow-sm dark:border-slate-800/90 dark:from-[#071426] dark:via-[#081629] dark:to-[#061224] dark:shadow-[0_24px_90px_rgba(0,0,0,0.18)] md:p-6">
-            <div className="absolute inset-x-6 top-0 hidden h-32 rounded-full bg-sky-500/5 blur-3xl dark:block" />
-            <div className="relative flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
-              <div className="max-w-4xl">
-                <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 dark:border-slate-700/80 dark:bg-slate-950/30 dark:text-slate-300">
-                  <Sparkles className="h-3.5 w-3.5 text-sky-500 dark:text-sky-300" />
-                  Centro de configuración
-                </p>
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-                  Configuración
-                </h1>
-                <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-600 dark:text-slate-300">
-                  Organiza roles, permisos, incidencias, anuncios, datos de
-                  sociedad y parámetros globales desde una sola vista.
-                </p>
-
-                <div className="mt-8">
-                  <SettingsModulePicker
-                    modules={availableModules}
-                    value={tab}
-                    onChange={(next) => setTab(next)}
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-3 xl:min-w-[28rem]">
-                <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-700/80 dark:bg-slate-950/20">
-                  <p className="text-slate-500 dark:text-slate-400">Submódulos</p>
-                  <p className="mt-2 text-xl font-bold text-slate-900 dark:text-slate-100">
-                    {modules.length}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-700/80 dark:bg-slate-950/20">
-                  <p className="text-slate-500 dark:text-slate-400">Disponibles</p>
-                  <p className="mt-2 text-xl font-bold text-emerald-700 dark:text-emerald-300">
-                    {enabledCount}
-                  </p>
-                </div>
-                <div className="col-span-2 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:col-span-1 dark:border-slate-700/80 dark:bg-slate-950/20">
-                  <p className="text-slate-500 dark:text-slate-400">Módulo activo</p>
-                  <p className="mt-2 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    {activeModule.label}
-                  </p>
-                </div>
-              </div>
-            </div>
+        <header className="px-4 pt-4 md:px-6 md:pt-6 lg:px-8">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+            Configuración
+          </h1>
+          <div className="mt-4 lg:hidden">
+            <SettingsModulePicker
+              modules={availableModules}
+              value={tab}
+              onChange={(next) => setTab(next)}
+            />
           </div>
-        </motion.header>
+          <nav
+            aria-label="Secciones de configuración"
+            className="mt-4 hidden flex-wrap gap-1 border-b border-slate-200 lg:flex dark:border-slate-700"
+          >
+            {availableModules.map((module) => {
+              const Icon = module.icon;
+              const active = module.key === tab;
+              return (
+                <button
+                  key={module.key}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setTab(module.key)}
+                  className={`-mb-px inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-semibold ${
+                    active
+                      ? 'border-blue-600 text-blue-700'
+                      : 'border-transparent text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {module.label}
+                </button>
+              );
+            })}
+          </nav>
+        </header>
 
         <section className="flex-1 overflow-auto px-4 pb-8 pt-4 md:px-6 lg:px-8">
           <motion.div className="min-w-0" {...revealProps(0.16)}>
@@ -361,7 +344,7 @@ export default function AdminSettingsHubPage() {
             >
               <div className="flex flex-col gap-4 border-b border-slate-200 px-5 py-5 lg:flex-row lg:items-start lg:justify-between dark:border-slate-700/80">
                 <div className="flex items-start gap-4">
-                  <div className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-teal-500 ring-1 ring-teal-400/10 dark:bg-teal-400/10 dark:text-teal-300">
+                  <div className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                     <ActiveIcon className="h-5 w-5" />
                   </div>
 

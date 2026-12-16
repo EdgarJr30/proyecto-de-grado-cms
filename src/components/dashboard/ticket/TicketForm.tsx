@@ -507,8 +507,8 @@ export default function TicketForm() {
       </div>
 
       {step === 1 && (
-        <div className="w-full flex justify-center mt-10">
-          <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-8 py-8 space-y-8 shadow-sm">
+        <div className="w-full flex justify-center mt-6 px-4 sm:px-6">
+          <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-5 py-6 sm:px-8 sm:py-8 space-y-8 shadow-sm">
             {/* Título del paso */}
             <div className="flex items-center gap-2">
               <svg
@@ -626,8 +626,8 @@ export default function TicketForm() {
       )}
 
       {step === 2 && (
-        <div className="w-full flex justify-center mt-10">
-          <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-8 py-8 space-y-8 shadow-sm">
+        <div className="w-full flex justify-center mt-6 px-4 sm:px-6">
+          <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-5 py-6 sm:px-8 sm:py-8 space-y-8 shadow-sm">
             {/* Título del paso */}
             <div className="flex items-center gap-2">
               <svg
@@ -673,7 +673,7 @@ export default function TicketForm() {
 
                 <div className="space-y-2">
                   <Label htmlFor="email">
-                    Email de Contacto <span className="">(Opcional)</span>
+                    Correo de Contacto <span className="">(Opcional)</span>
                   </Label>
                   <Input
                     id="email"
@@ -759,8 +759,8 @@ export default function TicketForm() {
       )}
 
       {step === 3 && (
-        <div className="w-full flex justify-center mt-10">
-          <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-8 py-8 space-y-8 shadow-sm">
+        <div className="w-full flex justify-center mt-6 px-4 sm:px-6">
+          <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-5 py-6 sm:px-8 sm:py-8 space-y-8 shadow-sm">
             {/* Título del paso */}
             <div className="flex items-center gap-2">
               <svg
@@ -891,8 +891,8 @@ export default function TicketForm() {
 
       {step === 4 && (
         <form onSubmit={handleSubmit}>
-          <div className="w-full flex justify-center mt-10">
-            <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-8 py-8 space-y-8 shadow-sm">
+          <div className="w-full flex justify-center mt-6 px-4 sm:px-6">
+            <div className="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl px-5 py-6 sm:px-8 sm:py-8 space-y-8 shadow-sm">
               <div>
                 <h2 className="text-xl font-bold text-gray-900 mb-4">
                   🔍 Revisión y Envío
@@ -929,7 +929,7 @@ export default function TicketForm() {
                     <strong>Nombre:</strong> {form.requester}
                   </p>
                   <p>
-                    <strong>Email:</strong> {form.email}
+                    <strong>Correo:</strong> {form.email}
                   </p>
                   <p>
                     <strong>Teléfono:</strong> {form.phone || 'N/A'}
@@ -988,7 +988,7 @@ export default function TicketForm() {
           {/* Botones de navegación en el paso 4 */}
           <div className="w-full flex justify-center">
             <div className="w-full max-w-5xl px-4 sm:px-6 pb-8">
-              <div className="flex flex-nowrap items-center gap-3 pt-6 border-t border-gray-100">
+              <div className="flex flex-nowrap items-center gap-3 pt-6">
                 {step > 1 && (
                   <Button
                     variant="outline"
@@ -1022,9 +1022,9 @@ export default function TicketForm() {
 
       {/* Botones para pasos 1, 2 y 3 */}
       {step < 4 && (
-        <div className="w-full flex justify-center">
-          <div className="w-full max-w-5xl px-4 sm:px-6 pb-8">
-            <div className="flex flex-nowrap items-center gap-3 pt-6 border-t border-gray-100">
+        <div className="w-full flex justify-center px-4 sm:px-6">
+          <div className="w-full max-w-4xl pb-8">
+            <div className="flex flex-nowrap items-center gap-3 pt-6">
               {/* Botón "Anterior" si no es el primer paso */}
               {step > 1 ? (
                 <Button

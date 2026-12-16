@@ -1,3 +1,4 @@
+import { formatDay } from '../../../utils/formatDate';
 import {
   Fragment,
   useCallback,
@@ -846,7 +847,7 @@ export default function WorkOrdersList({
                         </td>
 
                         <td className="px-3 py-1.5 border-b border-gray-100 text-[13px] text-gray-700 whitespace-nowrap">
-                          {t.incident_date ?? '—'}
+                          {formatDay(t.incident_date) || '—'}
                         </td>
 
                         <td className="px-3 py-1.5 border-b border-gray-100 whitespace-nowrap">
@@ -924,6 +925,7 @@ export default function WorkOrdersList({
         </tbody>
       </table>
 
+      {count > PAGE_SIZE && (
       <div className="wo-list-footer flex justify-end gap-2 p-3 border-t border-gray-200 bg-gray-50/80">
         <button
           onClick={() => setPage((p) => Math.max(0, p - 1))}
@@ -937,11 +939,12 @@ export default function WorkOrdersList({
             setPage((p) => (p + 1 < Math.ceil(count / PAGE_SIZE) ? p + 1 : p))
           }
           disabled={page + 1 >= Math.ceil(count / PAGE_SIZE)}
-          className="px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-indigo-500 disabled:hover:bg-indigo-600"
+          className="px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-gray-100 disabled:hover:bg-white"
         >
           Siguiente
         </button>
       </div>
+      )}
     </motion.div>
   );
 }

@@ -205,7 +205,7 @@ export default function StockOverviewPage() {
 
   if (!canRead) {
     return (
-      <div className="h-screen flex bg-slate-50 text-slate-900">
+      <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
         <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
           <div className="p-6">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
@@ -218,7 +218,7 @@ export default function StockOverviewPage() {
   }
 
   return (
-    <div className="h-screen flex bg-slate-50 text-slate-900">
+    <div className="h-screen flex bg-[var(--app-bg)] text-slate-900">
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
         <section className="px-4 md:px-6 lg:px-8 py-6 overflow-auto">
           <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">

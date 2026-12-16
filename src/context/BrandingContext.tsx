@@ -32,6 +32,7 @@ type BrandingState = {
 const BrandingContext = createContext<BrandingState | null>(null);
 
 const LS_KEY = 'mlm:branding:v1';
+const DEFAULT_APP_NAME = 'MLM';
 
 function safeJsonParse<T>(value: string | null): T | null {
   if (!value) return null;
@@ -66,8 +67,8 @@ export function BrandingProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState<boolean>(!cached); // si hay cache, no bloquees UI
   const [resolved, setResolved] = useState<BrandingCache['resolved']>(() => {
     return (
-      cached?.resolved ?? {
-        societyName: 'CompanyName',
+      (cached?.society ? cached.resolved : null) ?? {
+        societyName: DEFAULT_APP_NAME,
         logoSrc: null,
         loginImgSrc: null,
       }
@@ -90,7 +91,7 @@ export function BrandingProvider({ children }: { children: React.ReactNode }) {
 
         setSociety(s);
 
-        const societyName = s?.name?.trim() || 'CompanyName';
+        const societyName = s?.name?.trim() || DEFAULT_APP_NAME;
         const fallback = resolvedRef.current;
         const logoSrc = s?.logo_url
           ? getBrandingPublicUrl(s.logo_url)

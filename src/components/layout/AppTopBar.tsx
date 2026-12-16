@@ -112,14 +112,14 @@ export default function AppTopBar() {
       <div
         className={cn(
           'mx-auto flex h-full justify-between gap-3 px-3 md:px-6',
-          hasDetailedHeader ? 'items-start py-3' : 'items-center'
+          hasDetailedHeader ? 'items-center py-3 md:items-start' : 'items-center'
         )}
       >
-        <div className="flex min-w-0 items-start gap-2">
+        <div className="flex min-w-0 items-center gap-2 md:items-start">
           <button
             type="button"
             onClick={handleToggleSidebar}
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+            className="md:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
             aria-label={sidebarOpen ? 'Cerrar menú lateral' : 'Abrir menú lateral'}
             aria-expanded={sidebarOpen}
           >
@@ -130,7 +130,7 @@ export default function AppTopBar() {
             {topBarMeta.breadcrumbs?.length ? (
               <nav
                 className={cn(
-                  'flex min-w-0 items-center gap-1.5 overflow-hidden text-xs text-slate-500 dark:text-slate-400',
+                  'flex min-w-0 items-center gap-1.5 overflow-hidden text-sm text-slate-500 dark:text-slate-400',
                   hasDetailedHeader ? 'mt-0.5' : ''
                 )}
               >
@@ -164,7 +164,7 @@ export default function AppTopBar() {
               </nav>
             ) : null}
             {breadcrumbOnlyHeader && topBarMeta.description ? (
-              <p className="max-w-[32rem] truncate text-[10px] leading-tight text-slate-500 dark:text-slate-400">
+              <p className="max-w-[32rem] hidden truncate text-[11px] leading-snug text-slate-500 sm:block dark:text-slate-400">
                 {topBarMeta.description}
               </p>
             ) : null}
@@ -202,50 +202,11 @@ export default function AppTopBar() {
                 ? 'Desactivar modo oscuro'
                 : 'Activar modo oscuro'
             }
-            role="switch"
-            aria-checked={isDark}
-            className="group relative hidden md:inline-flex h-10 w-[84px] items-center rounded-full border border-slate-300/90 bg-white/80 p-1 shadow-sm transition hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-600 dark:bg-slate-900/80"
+            title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            aria-pressed={isDark}
+            className="hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:inline-flex dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
           >
-            <span
-              className={cn(
-                'pointer-events-none absolute inset-1 rounded-full transition-all duration-300',
-                isDark
-                  ? 'bg-gradient-to-r from-slate-800 via-indigo-900 to-slate-800'
-                  : 'bg-gradient-to-r from-sky-100 via-slate-50 to-amber-100'
-              )}
-            />
-            <span className="pointer-events-none absolute left-3 right-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.08em]">
-              <span
-                className={cn(
-                  'transition-colors duration-300',
-                  isDark ? 'text-slate-500' : 'text-slate-700'
-                )}
-              >
-                Off
-              </span>
-              <span
-                className={cn(
-                  'transition-colors duration-300',
-                  isDark ? 'text-emerald-200' : 'text-slate-400'
-                )}
-              >
-                On
-              </span>
-            </span>
-            <span
-              className={cn(
-                'relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-full shadow-md ring-1 ring-slate-900/10 transition-all duration-300 ease-out',
-                isDark
-                  ? 'translate-x-[44px] bg-slate-100 text-indigo-700'
-                  : 'translate-x-0 bg-white text-amber-500'
-              )}
-            >
-              {isDark ? (
-                <Moon className="h-4 w-4 transition-transform duration-500 group-active:scale-90" />
-              ) : (
-                <Sun className="h-4 w-4 transition-transform duration-500 group-active:scale-90" />
-              )}
-            </span>
+            {isDark ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
           </button>
           <UserQuickMenu />
         </div>

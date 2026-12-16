@@ -109,7 +109,7 @@ export default function ReorderSuggestionsPage() {
   // ✅ Guard de permisos para evitar "pantalla en blanco"
   if (!canRead) {
     return (
-      <div className="h-screen flex bg-background text-foreground">
+      <div className="h-screen flex bg-[var(--app-bg)] text-foreground">
         <main className="flex-1 min-w-0 p-6">
           <div className="rounded-2xl border bg-card p-6 shadow-sm">
             <div className="text-lg font-semibold">Sin acceso</div>
@@ -125,7 +125,7 @@ export default function ReorderSuggestionsPage() {
   }
 
   return (
-    <div className="h-screen flex bg-background text-foreground">
+    <div className="h-screen flex bg-[var(--app-bg)] text-foreground">
       <main className="flex-1 min-w-0 flex flex-col h-[100dvh] overflow-hidden">
         <div className="flex-1 min-h-0 overflow-auto pt-6">
           <div className="px-4 md:px-6 py-4 space-y-4">

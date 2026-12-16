@@ -21,7 +21,7 @@ export default function WorkRequestsPage() {
   );
 
   return (
-    <div className="wr-asana h-screen flex bg-[#f3f4f8] dark:bg-slate-950">
+    <div className="wr-asana h-screen flex bg-[var(--app-bg)]">
       <Sidebar />
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
         <motion.div

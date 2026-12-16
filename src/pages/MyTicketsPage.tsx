@@ -1,3 +1,4 @@
+import { formatDay } from '../utils/formatDate';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
@@ -456,7 +457,7 @@ export default function MyTicketsPage() {
   );
 
   return (
-    <div className="people-asana h-screen flex bg-[#f3f4f8] dark:bg-slate-950">
+    <div className="people-asana h-screen flex bg-[var(--app-bg)]">
       <Sidebar />
       <main className="flex flex-col h-[100dvh] overflow-hidden flex-1">
         <section className="people-content flex-1 overflow-auto px-4 md:px-6 lg:px-8 pt-3 pb-6">
@@ -608,7 +609,7 @@ export default function MyTicketsPage() {
                             <span>ID: {ticket.id}</span>
                             <span>Ubicación: {renderLocation(ticket)}</span>
                             <span>Solicitante: {ticket.requester || '—'}</span>
-                            <span>Fecha: {ticket.incident_date || '—'}</span>
+                            <span>Fecha: {formatDay(ticket.incident_date) || '—'}</span>
                           </div>
                         </motion.article>
                       );
@@ -724,7 +725,7 @@ export default function MyTicketsPage() {
                                   {renderLocation(ticket)}
                                 </td>
                                 <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700 whitespace-nowrap">
-                                  {ticket.incident_date || '—'}
+                                  {formatDay(ticket.incident_date) || '—'}
                                 </td>
                                 <td className="px-4 py-3 border-b border-gray-100 text-sm text-gray-700 whitespace-nowrap">
                                   {ticket.created_at
@@ -754,7 +755,7 @@ export default function MyTicketsPage() {
                 </div>
               )}
 
-              {!ticketsLoading && filteredTickets.length > 0 && (
+              {!ticketsLoading && totalPages > 1 && (
                 <div className="people-pagination mt-3 flex justify-end gap-2">
                   <button
                     type="button"
@@ -770,7 +771,7 @@ export default function MyTicketsPage() {
                       setPage((p) => (p + 1 < totalPages ? p + 1 : p))
                     }
                     disabled={safePage + 1 >= totalPages}
-                    className="px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-indigo-500 disabled:hover:bg-indigo-600"
+                    className="px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 text-sm font-medium disabled:opacity-40 cursor-pointer hover:bg-gray-100 disabled:hover:bg-white"
                   >
                     Siguiente
                   </button>
